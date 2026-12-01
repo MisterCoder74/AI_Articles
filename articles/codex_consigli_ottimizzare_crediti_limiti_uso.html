@@ -1,0 +1,309 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Codex: consigli pratici per far durare crediti e limiti di utilizzo | Pillole di AI</title><meta name="description" content="Guida pratica e non tecnica a limiti e crediti di Codex: cosa dice la documentazione OpenAI su allowance condiviso, modelli ed effort, e quali consigli di buon senso adottare."><meta name="keywords" content="Codex, OpenAI, limiti di utilizzo, crediti, allowance, GPT-6, effort di ragionamento"><meta name="author" content="Pillole di AI"><meta name="robots" content="index, follow"><meta property="og:title" content="Codex: consigli pratici per far durare crediti e limiti di utilizzo | Pillole di AI"><meta property="og:description" content="Guida pratica e non tecnica a limiti e crediti di Codex: cosa dice la documentazione OpenAI su allowance condiviso, modelli ed effort, e quali consigli di buon senso adottare."><meta property="og:type" content="article"><meta property="og:site_name" content="Pillole di AI"><meta property="og:image" content="https://www.vivacitydesign.net/vd_ai_division/articles/ai_division_pillole.jpg"><meta property="article:published_time" content="2026-12-01T09:00:00+01:00"><meta property="article:section" content="Strumenti di Sviluppo AI"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Codex: consigli pratici per far durare crediti e limiti di utilizzo", "description": "Come far durare l'allowance di Codex: cosa dicono le pagine OpenAI su modelli, ragionamento e task lunghi, e quali abitudini di buon senso aiutano, senza promesse di risparmio.", "datePublished": "2026-12-01", "author": {"@type": "Person", "name": "Alessandro Demontis"}, "publisher": {"@type": "Organization", "name": "Vivacity Design"}, "mainEntityOfPage": "https://www.vivacitydesign.net/vd_ai_division/articles/codex_consigli_ottimizzare_crediti_limiti_uso.html", "about": [{"@type": "Thing", "name": "OpenAI Codex usage limits"}, {"@type": "Thing", "name": "ChatGPT plan usage allowance"}], "areaServed": [{"@type": "City", "name": "Cerveteri", "address": {"@type": "PostalAddress", "addressRegion": "RM", "addressCountry": "IT"}}, {"@type": "AdministrativeArea", "name": "Lazio", "containsPlace": [{"@type": "City", "name": "Roma"}, {"@type": "City", "name": "Viterbo"}, {"@type": "City", "name": "Pomezia"}, {"@type": "City", "name": "Cerveteri"}, {"@type": "City", "name": "Ladispoli"}, {"@type": "City", "name": "Civitavecchia"}, {"@type": "City", "name": "Latina"}]}], "geo": {"@type": "GeoCoordinates", "latitude": 41.9922, "longitude": 12.0975}}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+        :root {
+            --bg: #07090f;
+            --bg-surface: #0d1017;
+            --bg-card: #111520;
+            --green: #10b981;
+            --gold: #f59e0b;
+            --green-glow: rgba(16, 185, 129, 0.3);
+            --gold-glow: rgba(245, 158, 11, 0.3);
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --font-display: 'Syne', sans-serif;
+            --font-serif: 'Instrument Serif', serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font-display);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        header {
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 3rem;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            color: var(--green);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--green), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            font-family: var(--font-serif);
+            font-style: italic;
+            color: var(--text-muted);
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+            
+        .breadcrumb {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            letter-spacing: 0.5px;
+            margin-bottom: 1.5rem;
+        }
+
+        .breadcrumb a {
+            color: var(--green);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--gold);
+        }
+            
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .article-content {
+            line-height: 1.9;
+            color: var(--text);
+        }
+
+        .article-content h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--green);
+        }
+
+        .article-content h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+
+        .article-content p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .article-content ul, .article-content ol {
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .article-content li {
+            margin-bottom: 0.8rem;
+        }
+
+        .article-content strong {
+            color: var(--green);
+        }
+
+        .article-content em {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .video-container {
+            margin: 4rem 0;
+            text-align: center;
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: var(--bg-card);
+            border-radius: 20px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            box-shadow: 0 0 30px var(--green-glow);
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 20px;
+        }
+
+        .video-label {
+            margin-top: 1.5rem;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .highlight-box {
+            background: var(--bg-card);
+            border-left: 4px solid var(--gold);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+        }
+
+        .highlight-box p {
+            margin: 0;
+            font-style: italic;
+            color: var(--text);
+        }
+
+        .quote {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--gold);
+            margin: 2rem 0;
+            padding: 2rem;
+            border-left: 3px solid var(--green);
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 5px;
+        }
+
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--green), transparent);
+            margin: 4rem 0;
+            opacity: 0.5;
+        }
+
+        footer {
+            margin-top: 5rem;
+            padding: 3rem 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .back-to-top {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 0.8rem 2rem;
+            background: var(--green);
+            color: var(--bg);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px var(--green-glow);
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+
+            .article-content h2 {
+                font-size: 1.6rem;
+            }
+
+            .article-content h3 {
+                font-size: 1.2rem;
+            }
+
+            header p {
+                font-size: 1rem;
+            }
+        }
+    </style></head><body id="top"><header><div class="breadcrumb"><a href="../pillole_di_ai.html">← Pillole di AI</a></div><div class="logo">PILLOLE <span>DI AI</span></div><h1>Codex: consigli pratici per far durare crediti e limiti di utilizzo</h1><p>Come far durare l&#x27;allowance di Codex: cosa dicono le pagine OpenAI su modelli, ragionamento e task lunghi, e quali abitudini di buon senso aiutano, senza promesse di risparmio.</p></header><main class="container"><div class="article-meta">Vivacity AI Division · Dicembre 2026 · Alessandro Demontis</div><article class="article-content"><h2>I. Come funziona l'allowance: la base da cui partire</h2>
+<p>Prima di cercare trucchi conviene capire cosa si sta consumando. Le pagine ufficiali OpenAI descrivono un sistema abbastanza semplice nei principi, ma senza numeri fissi per messaggio o per compito.</p>
+<p><strong>Fatto documentato</strong> (Help Center, "Understanding ChatGPT and Codex usage limits"): da dicembre l'allowance dei piani Plus, Pro e Business è condivisa tra ChatGPT e Codex. L'uso è misurato in token. Quanto allowance si consuma dipende dal modello scelto e dal compito: modelli più avanzati e compiti complessi, in genere, ne consumano di più. La chat Instant non attinge all'uso.</p>
+<div class="highlight-box"><p><strong>Fatto documentato</strong> (Help Center, "Managing usage with GPT-6 Astra in Work and Codex"): l'allowance non corrisponde a un numero fisso di messaggi o compiti. Non esiste quindi una regola del tipo "tot richieste al giorno": conta quanto lavoro svolge il modello.</p></div>
+<p>Il primo consiglio pratico è quindi capire dove si sta consumando, più che inseguire una cifra magica.</p>
+<div class="section-divider"></div>
+
+<h2>II. Dove controllare quanto resta</h2>
+<p><strong>Fatto documentato</strong> (Help Center, "Understanding ChatGPT and Codex usage limits"): in Settings → Usage si vedono l'uso residuo combinato e gli orari di reset.</p>
+<p><strong>Fatto documentato</strong> (Help Center, "Using Codex with your ChatGPT plan"): per sapere a che punto si è si può usare Settings o la dashboard di utilizzo (chatgpt.com/codex/settings/usage). In una sessione attiva di Codex CLI c'è il comando <code>/status</code>. Il CLI include anche statistiche d'uso ("Usage stats").</p>
+<div class="quote"><p>Controllare prima di partire costa pochi secondi; scoprire di essere a corto a metà di un task lungo è più scomodo.</p></div>
+<p><strong>Consiglio di buon senso</strong> (non dichiarato da OpenAI): prima di lanciare un lavoro lungo, dare un'occhiata a <code>/status</code> o a Settings → Usage, così si decide se avviarlo ora o dopo il reset.</p>
+<div class="section-divider"></div>
+
+<h2>III. Modello ed effort: le due leve principali</h2>
+<p><strong>Fatto documentato</strong> (Help Center, "Managing usage with GPT-6 Astra in Work and Codex"): modelli diversi possono usare quantità diverse di allowance per lo stesso compito. La pagina li descrive così:</p>
+<ul>
+<li>GPT-6 Astra: il più capace, per bug difficili o problemi non familiari.</li>
+<li>GPT-5.6 Sol: bilancia capacità ed efficienza, ad esempio per implementare una funzione.</li>
+<li>GPT-5.6 Terra: bilancia velocità, capacità e costo, ad esempio per una modifica di codice di routine.</li>
+<li>GPT-5.6 Luna: veloce ed economico, per compiti mirati o ripetitivi come estrarre informazioni, categorizzare, fare brevi modifiche.</li>
+</ul>
+<p>I modelli disponibili dipendono dall'account e dal workspace. La pagina prezzi Codex aggiunge che, avvicinandosi al limite, passare a un modello a costo inferiore può far durare più a lungo l'allowance.</p>
+<div class="highlight-box"><p><strong>Fatto documentato</strong> (stessa pagina, livello di ragionamento): l'effort si regola separatamente dal modello. Effort basso è un buon punto di partenza per risposte più rapide o per far durare di più l'allowance; medio bilancia tempi e ragionamento; alto serve per problemi difficili, può usare più allowance e non sempre dà un risultato migliore. Basso non significa capacità inferiore tra modelli: Astra a Low può superare Sol a High, e chi ottiene buoni risultati con Sol a High può provare Astra a Low o Medium.</p></div>
+<p><strong>Consiglio di buon senso</strong> (non dichiarato da OpenAI): partire da modello ed effort più bassi e salire solo se il risultato non basta. Tenere i compiti ripetitivi o mirati per il modello economico e riservare quello più capace ai problemi davvero difficili.</p>
+<div class="section-divider"></div>
+
+<h2>IV. Cosa fa salire il consumo e come lavorare di conseguenza</h2>
+<p><strong>Fatto documentato</strong> (Help Center, "Managing usage with GPT-6 Astra in Work and Codex", sezione sull'uso dell'allowance): input e output più grandi, impostazioni di ragionamento più alte, la modalità Fast alla tariffa usuale e i compiti a più passi possono aumentare il consumo.</p>
+<p><strong>Fatto documentato</strong> (Help Center, "Using Codex with your ChatGPT plan"): un task lungo può usare sostanzialmente più di una richiesta breve. L'uso dipende da modello, luogo di esecuzione, complessità, contesto, ragionamento, velocità e strumenti.</p>
+<div class="quote"><p>Meno contesto inutile, obiettivi chiari e passi piccoli: sono abitudini semplici, ma sono coerenti con i fattori che la documentazione indica come determinanti.</p></div>
+<p><strong>Consiglio di buon senso</strong> (non dichiarato da OpenAI):</p>
+<ul>
+<li>descrivere bene l'obiettivo prima di far partire un task lungo;</li>
+<li>dividere i lavori grandi in passi piccoli;</li>
+<li>non incollare contesto superfluo;</li>
+<li>fermare un task che gira a vuoto invece di lasciarlo consumare.</li>
+</ul>
+<p><strong>Fatto documentato</strong> (Help Center, "Using Codex with your ChatGPT plan"): se Codex mostra ripetutamente "Context automatically compacted" senza progredire, la pagina suggerisce di fermare il task e aprire una nuova chat con un breve riepilogo dell'obiettivo e del lavoro già fatto. Aprire una nuova chat non azzera i limiti di utilizzo.</p>
+<div class="section-divider"></div>
+
+<h2>V. Finestre di cinque ore, limite settimanale e cosa fare al limite</h2>
+<p><strong>Fatto documentato</strong> (Help Center, "Managing usage with GPT-6 Astra in Work and Codex"): a seconda del piano possono valere un limite su finestra di cinque ore e uno settimanale; dove valgono entrambi serve allowance residuo in tutti e due. Una nuova finestra di cinque ore parte al primo messaggio in Work o Codex dopo la fine della precedente. Si può raggiungere il limite delle cinque ore prima che siano passate cinque ore, anche con allowance settimanale residuo. Pro 100, Pro 200 e Pro 500 attualmente non hanno limite di cinque ore in Work e Codex, ma hanno comunque un allowance incluso.</p>
+<div class="highlight-box"><p><strong>Fatto documentato</strong> (Help Center, "Understanding ChatGPT and Codex usage limits"): se si raggiunge il limite si può aspettare il reset, passare a un piano superiore o comprare crediti per le funzioni idonee. Secondo "Using Codex with your ChatGPT plan", gli utenti Plus e Pro idonei possono comprare crediti senza cambiare piano.</p></div>
+<p>Altri fatti utili dalla stessa pagina: Codex Cloud è disponibile per account Plus idonei, tutti i Pro, Business, Enterprise e Education, non per Free o Go. Le verifiche di sicurezza dell'auto-review con account ChatGPT sono gratuite e non contano nei limiti. Costruire o modificare un Site in Codex conta nell'uso Codex. Con chiave API l'uso è a consumo ai prezzi API (pagina prezzi Codex), fatturato a parte.</p>
+<p><strong>Consiglio di buon senso</strong> (non dichiarato da OpenAI): se si sa di avere un blocco di lavoro intenso, concentrare i compiti leggeri sul modello economico e lasciare per dopo quelli pesanti, tenendo d'occhio gli orari di reset.</p>
+<div class="section-divider"></div>
+
+<h2>VI. Limiti della documentazione e dati da verificare</h2>
+<p>Le pagine OpenAI non dicono tutto, e conviene saperlo per non costruirsi false certezze.</p>
+<ul>
+<li>Non viene fornito un numero fisso di messaggi o task.</li>
+<li>Non c'è un consumo medio per tipo di compito.</li>
+<li>Non viene quantificato il risparmio ottenuto cambiando modello o effort.</li>
+<li>Non si dice quanto costi in più Fast rispetto a Standard, solo che può aumentare l'uso.</li>
+<li>Non si indica il costo di un task cloud rispetto a uno locale, solo che può usare più allowance.</li>
+</ul>
+<p><strong>Stime, non garanzie.</strong> Per Plus e Business Standard le pagine riportano stime di messaggi locali in una finestra di cinque ore: GPT-6 Astra 5–45; GPT-6.1 Sol 15–160; GPT-6 Sol 15–150; GPT-6 Luna 350–3.000. La pagina prezzi Codex aggiunge, tra gli esempi, GPT-5.6 Sol 10-100, GPT-5.6 Luna 250-2.000 e GPT-5.5 15-80. Non sono conteggi garantiti, dipendono da piano, modello e impostazioni, e i task cloud possono usare più allowance dei messaggi locali. Possono valere anche i limiti settimanali. I valori possono cambiare: vanno verificati in Settings → Usage e nella pagina prezzi.</p>
+<p>Per Enterprise/Edu con prezzi flessibili la pagina prezzi indica nessun limite fisso, con uso che scala con i crediti. Fino al 31 dicembre 2026 i posti Business Standard e Premium usano allowance incluso o crediti del workspace alla tariffa di velocità Standard in modalità Fast sui modelli supportati.</p>
+<p><strong>Supporto e garanzie</strong> (Help Center, "Using Codex with your ChatGPT plan"): sui piani personali il Supporto non può indagare perché si sia raggiunto un limite prima del previsto né fornire un dettaglio per messaggio o task. L'abbonamento non garantisce che Codex completi con successo un compito: il lavoro anche non riuscito può contare nei limiti o consumare crediti, e il Supporto non rimborsa né ripristina crediti solo perché Codex non ha completato un compito come atteso. Alcune promozioni di referral possono aggiungere un reset Codex "in banca" che aggiorna le finestre di cinque ore e settimanale, con dettagli che variano per offerta e piano. Un piccolo gruppo di utenti può aver visto le modifiche prima di dicembre.</p>
+<p>In sintesi: i consigli di buon senso qui sopra non sono promesse di risparmio, ma abitudini coerenti con i fattori che la documentazione indica come determinanti. L'unico riscontro affidabile sul proprio consumo resta la pagina Usage.</p></article></main><footer><p><strong>Pillole di AI</strong> | Vivacity Design AI Division · Dicembre 2026</p><a href="#top" class="back-to-top">Torna su ↑</a></footer></body></html>
