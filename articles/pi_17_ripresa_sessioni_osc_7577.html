@@ -1,0 +1,325 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Pi 1.7: ripresa delle sessioni dopo il riavvio del terminale con OSC 7577 | Pillole di AI</title><meta name="description" content="Pi 1.7 riporta al terminale il comando per riprendere la sessione via OSC 7577: cosa contiene, quali flag ripete, come configurare le regole di fiducia e quali limiti restano."><meta name="keywords" content="Pi 1.7, coding agent, OSC 7577, program resume, terminale, sessioni, Rex"><meta name="author" content="Pillole di AI"><meta name="robots" content="index, follow"><meta property="og:title" content="Pi 1.7: ripresa delle sessioni dopo il riavvio del terminale con OSC 7577 | Pillole di AI"><meta property="og:description" content="Pi 1.7 riporta al terminale il comando per riprendere la sessione via OSC 7577: cosa contiene, quali flag ripete, come configurare le regole di fiducia e quali limiti restano."><meta property="og:type" content="article"><meta property="og:site_name" content="Pillole di AI"><meta property="og:image" content="https://www.vivacitydesign.net/vd_ai_division/articles/ai_division_pillole.jpg"><meta property="article:published_time" content="2026-12-01T09:00:00+01:00"><meta property="article:section" content="Strumenti di Sviluppo AI"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Pi 1.7: ripresa delle sessioni dopo il riavvio del terminale con OSC 7577", "description": "Pi 1.7 comunica al terminale come riaprire la sessione corrente dopo un riavvio, tramite OSC 7577: cosa riporta il comando, come cambia con i flag e come configurare la regola di fiducia.", "datePublished": "2026-12-01", "author": {"@type": "Person", "name": "Alessandro Demontis"}, "publisher": {"@type": "Organization", "name": "Vivacity Design"}, "mainEntityOfPage": "https://www.vivacitydesign.net/vd_ai_division/articles/pi_17_ripresa_sessioni_osc_7577.html", "about": [{"@type": "Thing", "name": "Pi 1.7 program resume"}, {"@type": "Thing", "name": "OSC 7577 Program Resume Protocol"}], "areaServed": [{"@type": "City", "name": "Cerveteri", "address": {"@type": "PostalAddress", "addressRegion": "RM", "addressCountry": "IT"}}, {"@type": "AdministrativeArea", "name": "Lazio", "containsPlace": [{"@type": "City", "name": "Roma"}, {"@type": "City", "name": "Viterbo"}, {"@type": "City", "name": "Pomezia"}, {"@type": "City", "name": "Cerveteri"}, {"@type": "City", "name": "Ladispoli"}, {"@type": "City", "name": "Civitavecchia"}, {"@type": "City", "name": "Latina"}]}], "geo": {"@type": "GeoCoordinates", "latitude": 41.9922, "longitude": 12.0975}}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+        :root {
+            --bg: #07090f;
+            --bg-surface: #0d1017;
+            --bg-card: #111520;
+            --green: #10b981;
+            --gold: #f59e0b;
+            --green-glow: rgba(16, 185, 129, 0.3);
+            --gold-glow: rgba(245, 158, 11, 0.3);
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --font-display: 'Syne', sans-serif;
+            --font-serif: 'Instrument Serif', serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font-display);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        header {
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 3rem;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            color: var(--green);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--green), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            font-family: var(--font-serif);
+            font-style: italic;
+            color: var(--text-muted);
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+            
+        .breadcrumb {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            letter-spacing: 0.5px;
+            margin-bottom: 1.5rem;
+        }
+
+        .breadcrumb a {
+            color: var(--green);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--gold);
+        }
+            
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .article-content {
+            line-height: 1.9;
+            color: var(--text);
+        }
+
+        .article-content h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--green);
+        }
+
+        .article-content h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+
+        .article-content p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .article-content ul, .article-content ol {
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .article-content li {
+            margin-bottom: 0.8rem;
+        }
+
+        .article-content strong {
+            color: var(--green);
+        }
+
+        .article-content em {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .video-container {
+            margin: 4rem 0;
+            text-align: center;
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: var(--bg-card);
+            border-radius: 20px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            box-shadow: 0 0 30px var(--green-glow);
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 20px;
+        }
+
+        .video-label {
+            margin-top: 1.5rem;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .highlight-box {
+            background: var(--bg-card);
+            border-left: 4px solid var(--gold);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+        }
+
+        .highlight-box p {
+            margin: 0;
+            font-style: italic;
+            color: var(--text);
+        }
+
+        .quote {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--gold);
+            margin: 2rem 0;
+            padding: 2rem;
+            border-left: 3px solid var(--green);
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 5px;
+        }
+
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--green), transparent);
+            margin: 4rem 0;
+            opacity: 0.5;
+        }
+
+        footer {
+            margin-top: 5rem;
+            padding: 3rem 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .back-to-top {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 0.8rem 2rem;
+            background: var(--green);
+            color: var(--bg);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px var(--green-glow);
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+
+            .article-content h2 {
+                font-size: 1.6rem;
+            }
+
+            .article-content h3 {
+                font-size: 1.2rem;
+            }
+
+            header p {
+                font-size: 1rem;
+            }
+        }
+    </style></head><body id="top"><header><div class="breadcrumb"><a href="../pillole_di_ai.html">← Pillole di AI</a></div><div class="logo">PILLOLE <span>DI AI</span></div><h1>Pi 1.7: ripresa delle sessioni dopo il riavvio del terminale con OSC 7577</h1><p>Pi 1.7 comunica al terminale come riaprire la sessione corrente dopo un riavvio, tramite OSC 7577: cosa riporta il comando, come cambia con i flag e come configurare la regola di fiducia.</p></header><main class="container"><div class="article-meta">Vivacity AI Division · Dicembre 2026 · Alessandro Demontis</div><article class="article-content"><h2>I. Cosa introduce Pi 1.7: la ripresa di sessione dopo il riavvio</h2>
+<p>La release v1.7.0 di Pi introduce la funzione "Terminal session resume". I terminali compatibili possono riaprire la sessione pi corrente dopo un riavvio, mantenendo il profilo originale, le restrizioni sui tool e le istruzioni con cui era stata avviata.</p>
+<p>Il meccanismo si appoggia al Program Resume Protocol, una sequenza di escape OSC 7577. Nei terminali che impostano la variabile <code>OSC7577_TOKEN</code>, la modalità interattiva di Pi riporta il comando <code>pi --session &lt;id&gt;</code> per la sessione corrente. Il terminale, al riavvio, può eseguirlo.</p>
+<div class="highlight-box"><p>In sintesi: Pi comunica al terminale il comando di ripresa solo se <code>OSC7577_TOKEN</code> è impostato. Se la variabile manca, non viene riportato nulla.</p></div>
+<div class="section-divider"></div>
+
+<h2>II. Come funziona il protocollo OSC 7577</h2>
+<p>Secondo la specifica pubblicata nella documentazione di Rex, il Program Resume Protocol è una sequenza di escape con cui un programma dice al terminale come riprenderlo dopo un riavvio. È un protocollo generico, senza funzionalità specifiche di Superlogical. L'esempio nella specifica è Neovim, dopo il salvataggio di un file di sessione.</p>
+<p>Il report contiene quattro elementi:</p>
+<ul>
+<li><code>pid</code>;</li>
+<li><code>time</code>;</li>
+<li><code>argv</code>, codificato in base64;</li>
+<li><code>mac</code>, che prova la conoscenza del token fornito dal terminale.</li>
+</ul>
+<p>Il token non viene mai inviato. Per questo output non fidato non può creare un record, e una registrazione dell'output non contiene il token.</p>
+<div class="quote"><p>È un suggerimento, non una garanzia: i terminali possono ignorare o rifiutare i report.</p></div>
+<div class="section-divider"></div>
+
+<h2>III. Che cosa contiene il comando di resume</h2>
+<p>Il comando riportato è autosufficiente: il terminale lo esegue senza l'ambiente di Pi. Può includere:</p>
+<ul>
+<li>l'ID di sessione, oppure il percorso del file per le sessioni aperte fuori dalla directory delle sessioni;</li>
+<li><code>--agent-dir</code> e <code>--session-dir</code>, se non predefiniti;</li>
+<li>i flag di restrizione e risorse: tool, estensioni, skill, prompt template, temi, context file, system prompt, project trust e <code>--models</code>.</li>
+</ul>
+<p>I flag sono ripetuti come digitati (<code>--tools</code>, <code>--no-extensions</code>, <code>-e</code>, <code>--skill</code>, <code>--system-prompt</code> e simili). Un esempio dalla documentazione è <code>pi --session &lt;id&gt; -t read,grep</code>. Così il terminale non può riprendere la sessione con tool o istruzioni diversi, magari con più accessi. Il terminale esegue il comando nella directory della sessione.</p>
+<p>Gli altri flag sono omessi, perché la sessione conserva modello, thinking level e nome. Il comando stampato all'uscita resta invariato.</p>
+<div class="highlight-box"><p>Novità <code>--agent-dir &lt;dir&gt;</code>: è la forma da riga di comando di <code>PI_CODING_AGENT_DIR</code>. Il comando di resume la include quando la config dir non è <code>~/.pi/agent</code>. Prima, una sessione avviata con <code>PI_CODING_AGENT_DIR</code> tornava con impostazioni e auth della directory predefinita.</p></div>
+<div class="section-divider"></div>
+
+<h2>IV. Quando Pi aggiorna o rimuove il comando</h2>
+<p>Pi aggiorna il comando in questi casi:</p>
+<ul>
+<li>all'avvio, alla ripresa o al fork di una sessione;</li>
+<li>dopo il primo messaggio di una nuova sessione.</li>
+</ul>
+<p>Lo rimuove invece:</p>
+<ul>
+<li>finché una nuova sessione non ha messaggi;</li>
+<li>quando si esce, con Ctrl+D, doppio Ctrl+C o <code>/quit</code>;</li>
+<li>se Pi è stato avviato con flag e si apre una sessione da un'altra directory, a causa dei percorsi relativi.</li>
+</ul>
+<p>Se il terminale chiude o si riavvia e termina Pi, il comando resta disponibile per la ripresa.</p>
+<div class="section-divider"></div>
+
+<h2>V. Configurare la fiducia: regole per ogni combinazione di flag</h2>
+<p>Il terminale riprende un comando solo se una regola lo considera fidato. Se e quando riprendere resta a sua discrezione. Per Rex, le regole con tabella <code>flags</code> non funzionano ancora per Pi, perché Node sovrascrive la riga di comando che Rex controlla. Serve quindi una regola per ogni combinazione di flag, nell'ordine digitato, in <code>init.lua</code>:</p>
+<pre><code>rex.set("resume.trust.pi_&lt;nome&gt;", { command = { "pi", ... } })</code></pre>
+<p>Per l'ID si usa <code>rex.match.uuid</code>. Le combinazioni documentate sono:</p>
+<ul>
+<li>plain: <code>--session id</code>;</li>
+<li>readonly: <code>--session id -t read,grep,find,ls</code>;</li>
+<li>con <code>--no-extensions</code>;</li>
+<li>profilo separato con <code>--agent-dir</code> e <code>--session-dir</code>, con percorsi assoluti e prima di <code>--session</code>.</li>
+</ul>
+<div class="quote"><p>Una combinazione senza regola torna come semplice shell.</p></div>
+<p>Sul fronte sicurezza, Pi rimuove <code>OSC7577_TOKEN</code> dal proprio ambiente all'avvio e dall'ambiente di ogni processo che avvia. Shell, editor ed estensioni lanciati da Pi non possono quindi sostituire il comando o registrarne di propri. I terminali possono inoltre richiedere opt-in, chiedere conferma dei comandi esatti o riprendere solo comandi in una lista fidata.</p>
+<div class="section-divider"></div>
+
+<h2>VI. Limiti, punti aperti e altre novità della release</h2>
+<p>Limiti emersi dalle fonti:</p>
+<ul>
+<li>la ripresa non è garantita: il terminale può ignorare o rifiutare i report;</li>
+<li>la specifica non prescrive la logica con cui accettare o rifiutare i report;</li>
+<li>in tmux e screen i report non vengono inoltrati, secondo quanto riferito alla sezione della documentazione sui program status;</li>
+<li>con Rex serve una regola per ogni combinazione di flag, perché le regole con tabella <code>flags</code> non funzionano ancora per Pi;</li>
+<li>un report registrato può essere rinviato solo invariato e finché <code>time</code> non è troppo vecchio;</li>
+<li>un programma con il token ma con meno diritti dell'utente non è coperto dal modello di minaccia, quindi chi lo avvia dovrebbe rimuovere il token; programmi dello stesso utente o root sono considerati fidati;</li>
+<li>il campo <code>pid</code> non è una difesa di sicurezza.</li>
+</ul>
+<p>Altre novità della stessa release:</p>
+<ul>
+<li>generazione di immagini in codemode con Radius, con terzo argomento opzionale <code>{aspectRatio, size}</code> a <code>models.generateImages()</code>;</li>
+<li>prompt caching di GitHub Copilot preservato cambiando thinking level su Claude 5.x e GPT-6 supportati.</li>
+</ul>
+<p>Breaking change: rimossa la telemetria di installazione, cioè <code>/api/report-install</code>, l'impostazione <code>enableInstallTelemetry</code> e <code>PI_TELEMETRY</code>.</p></article></main><footer><p><strong>Pillole di AI</strong> | Vivacity Design AI Division · Dicembre 2026</p><a href="#top" class="back-to-top">Torna su ↑</a></footer></body></html>
