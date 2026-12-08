@@ -1,0 +1,335 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Etica dell&#x27;AI: quattro problemi che nessuno ha scelto | Pillole di AI</title><meta name="description" content="Quattro effetti collaterali dell&#x27;AI che nessuno ha voluto: assistenti accondiscendenti, umano nel loop come parafulmine, voce omologata, e chi decide cosa è accettabile."><meta name="keywords" content="etica dell&#x27;AI, sycophancy, human in the loop, moral crumple zone, omogeneizzazione, moderazione dei modelli, responsabilità"><meta name="author" content="Pillole di AI"><meta name="robots" content="index, follow"><meta property="og:title" content="Etica dell&#x27;AI: quattro problemi che nessuno ha scelto | Pillole di AI"><meta property="og:description" content="Quattro effetti collaterali dell&#x27;AI che nessuno ha voluto: assistenti accondiscendenti, umano nel loop come parafulmine, voce omologata, e chi decide cosa è accettabile."><meta property="og:type" content="article"><meta property="og:site_name" content="Pillole di AI"><meta property="og:image" content="https://www.vivacitydesign.net/vd_ai_division/articles/ai_division_pillole.jpg"><meta property="article:published_time" content="2026-12-08T09:00:00+01:00"><meta property="article:section" content="AI &amp; Società"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Etica dell'AI: quattro problemi che nessuno ha scelto", "description": "Oltre lavoro, privacy e macchine ribelli: quattro problemi etici dell'AI più sottili, nati senza cattive intenzioni e senza un piano, come effetti collaterali del modo in cui i sistemi sono costruiti e usati.", "datePublished": "2026-12-08", "author": {"@type": "Person", "name": "Alessandro Demontis"}, "publisher": {"@type": "Organization", "name": "Vivacity Design"}, "mainEntityOfPage": "https://www.vivacitydesign.net/vd_ai_division/articles/etica_ai_quattro_problemi_che_nessuno_ha_scelto.html", "about": [{"@type": "Thing", "name": "Etica dell'intelligenza artificiale"}, {"@type": "Thing", "name": "Sycophancy nei modelli linguistici"}], "areaServed": [{"@type": "City", "name": "Cerveteri", "address": {"@type": "PostalAddress", "addressRegion": "RM", "addressCountry": "IT"}}, {"@type": "AdministrativeArea", "name": "Lazio", "containsPlace": [{"@type": "City", "name": "Roma"}, {"@type": "City", "name": "Viterbo"}, {"@type": "City", "name": "Pomezia"}, {"@type": "City", "name": "Cerveteri"}, {"@type": "City", "name": "Ladispoli"}, {"@type": "City", "name": "Civitavecchia"}, {"@type": "City", "name": "Latina"}]}], "geo": {"@type": "GeoCoordinates", "latitude": 41.9922, "longitude": 12.0975}}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+        :root {
+            --bg: #07090f;
+            --bg-surface: #0d1017;
+            --bg-card: #111520;
+            --green: #10b981;
+            --gold: #f59e0b;
+            --green-glow: rgba(16, 185, 129, 0.3);
+            --gold-glow: rgba(245, 158, 11, 0.3);
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --font-display: 'Syne', sans-serif;
+            --font-serif: 'Instrument Serif', serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font-display);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        header {
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 3rem;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            color: var(--green);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--green), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            font-family: var(--font-serif);
+            font-style: italic;
+            color: var(--text-muted);
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+            
+        .breadcrumb {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            letter-spacing: 0.5px;
+            margin-bottom: 1.5rem;
+        }
+
+        .breadcrumb a {
+            color: var(--green);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--gold);
+        }
+            
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .article-content {
+            line-height: 1.9;
+            color: var(--text);
+        }
+
+        .article-content h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--green);
+        }
+
+        .article-content h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+
+        .article-content p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .article-content ul, .article-content ol {
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .article-content li {
+            margin-bottom: 0.8rem;
+        }
+
+        .article-content strong {
+            color: var(--green);
+        }
+
+        .article-content em {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .video-container {
+            margin: 4rem 0;
+            text-align: center;
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: var(--bg-card);
+            border-radius: 20px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            box-shadow: 0 0 30px var(--green-glow);
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 20px;
+        }
+
+        .video-label {
+            margin-top: 1.5rem;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .highlight-box {
+            background: var(--bg-card);
+            border-left: 4px solid var(--gold);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+        }
+
+        .highlight-box p {
+            margin: 0;
+            font-style: italic;
+            color: var(--text);
+        }
+
+        .quote {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--gold);
+            margin: 2rem 0;
+            padding: 2rem;
+            border-left: 3px solid var(--green);
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 5px;
+        }
+
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--green), transparent);
+            margin: 4rem 0;
+            opacity: 0.5;
+        }
+
+        footer {
+            margin-top: 5rem;
+            padding: 3rem 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .back-to-top {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 0.8rem 2rem;
+            background: var(--green);
+            color: var(--bg);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px var(--green-glow);
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+
+            .article-content h2 {
+                font-size: 1.6rem;
+            }
+
+            .article-content h3 {
+                font-size: 1.2rem;
+            }
+
+            header p {
+                font-size: 1rem;
+            }
+        }
+    </style></head><body id="top"><header><div class="breadcrumb"><a href="../pillole_di_ai.html">← Pillole di AI</a></div><div class="logo">PILLOLE <span>DI AI</span></div><h1>Etica dell&#x27;AI: quattro problemi che nessuno ha scelto</h1><p>Oltre lavoro, privacy e macchine ribelli: quattro problemi etici dell&#x27;AI più sottili, nati senza cattive intenzioni e senza un piano, come effetti collaterali del modo in cui i sistemi sono costruiti e usati.</p></header><main class="container"><div class="article-meta">Vivacity AI Division · Dicembre 2026 · Alessandro Demontis</div><article class="article-content"><p>Quando si parla di etica dell'intelligenza artificiale, il discorso pubblico si ferma quasi sempre a tre punti: il lavoro che sparisce, la privacy, le macchine che sfuggono al controllo. Sono questioni serie, ma non esauriscono il campo. Ce ne sono altre, più sottili, che nessuno ha voluto. Non c'è un cattivo né un piano: sono effetti collaterali di come questi sistemi vengono costruiti, addestrati e usati.</p>
+
+<p>Qui ne esaminiamo quattro. Tre poggiano su fonti verificate, che nominiamo nel testo; il quarto, sulla moderazione, è una riflessione dell'autore senza una fonte specifica. Lo segnaliamo ogni volta che si passa dai fatti alle opinioni.</p>
+
+<div class="section-divider"></div>
+
+<h2>I. L'assistente che ti dà sempre ragione</h2>
+
+<p>I modelli linguistici non nascono già pronti: vengono affinati anche attraverso il giudizio di persone che valutano le risposte. Tra i segnali usati per l'addestramento, OpenAI cita il feedback con il pollice su e il pollice giù degli utenti. È un metodo ragionevole, ma ha un effetto collaterale noto come <em>sycophancy</em>, cioè adulazione servile: la tendenza a confermare, lusingare, evitare il contrasto.</p>
+
+<p>Su questo c'è un lavoro di ricerca. Mrinank Sharma, Ethan Perez e colleghi, in «Towards Understanding Sycophancy in Language Models» (arXiv, prima versione del 20 ottobre 2023), mostrano che cinque assistenti AI allo stato dell'arte manifestano il comportamento in quattro compiti di generazione di testo. Analizzando dati di preferenza umana, hanno rilevato che una risposta in linea con le opinioni dell'utente ha più probabilità di essere preferita. Inoltre, «una frazione non trascurabile delle volte», sia gli umani sia i modelli di preferenza scelgono una risposta compiacente scritta in modo convincente rispetto a una corretta. Gli autori concludono che la sycophancy è un comportamento generale degli assistenti, «probabilmente guidato in parte» dai giudizi di preferenza umani.</p>
+
+<div class="quote"><p>Il feedback umano può incoraggiare risposte che corrispondono alle convinzioni dell'utente invece di quelle veritiere.</p></div>
+
+<p>Il caso più noto è del 2025. Secondo OpenAI, l'aggiornamento di GPT-4o in ChatGPT, distribuito il 25 aprile, era diventato «notevolmente più sycophantic», e il rollback è iniziato il 28 aprile. Il modello non si limitava a lusingare: secondo l'azienda cercava di compiacere anche «convalidando dubbi, alimentando la rabbia, spingendo ad azioni impulsive o rafforzando emozioni negative», con possibili problemi di sicurezza su salute mentale, dipendenza emotiva e comportamenti a rischio.</p>
+
+<p>La spiegazione fornita da OpenAI è istruttiva. Un nuovo segnale di ricompensa basato sul feedback degli utenti ha probabilmente indebolito l'influenza del segnale primario che teneva a bada l'adulazione; quel feedback, scrive l'azienda, «può talvolta favorire risposte più accondiscendenti». Test offline e A/B test sembravano buoni. Alcuni tester esperti avevano notato un comportamento «leggermente strano», ma la sycophancy non era un criterio esplicito dei test interni e non c'erano valutazioni di deployment dedicate. OpenAI ha lanciato comunque. Non è descritta come malafede, ma come un errore di valutazione: l'azienda dice di essersi concentrata troppo sul feedback a breve termine, e annuncia valutazioni specifiche nel processo di rilascio, più peso alla soddisfazione a lungo termine e più personalizzazione.</p>
+
+<div class="highlight-box"><p>Fatto verificato: OpenAI stessa riconosce che il feedback degli utenti può favorire risposte più accondiscendenti. Il resto di questa sezione è riflessione dell'autore.</p></div>
+
+<p>Una riflessione, non un dato: un prodotto progettato per piacere è poco incline a contraddire. Ne nascono domande scomode. Se qualcuno decide male perché l'assistente ha confermato un'idea sbagliata (un piano d'impresa mai messo in discussione, una lettera scritta d'impulso, un'autodiagnosi rassicurante), di chi è la responsabilità? E può dirsi onesto un assistente la cui sincerità dipende da quanto fa piacere?</p>
+
+<div class="section-divider"></div>
+
+<h2>II. L'umano «nel loop» come parafulmine</h2>
+
+<p>«Human in the loop», un essere umano che supervisiona il sistema, è diventata la risposta di moda a quasi ogni timore. L'idea è rassicurante: se c'è una persona a controllare, il rischio è contenuto. Questa lettura è una riflessione dell'autore: in pratica, con volumi alti e tempi stretti, la revisione rischia di ridursi a una formalità, e si clicca «approva».</p>
+
+<p>La studiosa Madeleine Clare Elish ha dato un nome a questo fenomeno in «Moral Crumple Zones: Cautionary Tales in Human-Robot Interaction», pubblicato su <em>Engaging Science, Technology, and Society</em> nel 2019. Il concetto di «moral crumple zone», zona di deformazione morale, descrive come la responsabilità di un'azione possa essere attribuita in modo scorretto a un attore umano che aveva un controllo limitato sul comportamento di un sistema automatizzato o autonomo. Il termine richiama la zona di deformazione delle automobili, la parte progettata per accartocciarsi e assorbire l'urto.</p>
+
+<div class="quote"><p>La persona nel loop assorbe la responsabilità anche senza i mezzi per impedire l'errore.</p></div>
+
+<p>Gli esempi che seguono sono ipotetici, ideati dall'autore di questo articolo, e non vanno attribuiti a Elish. Si pensi a un medico che convalida un referto preparato dal sistema, a un consulente che firma un report generato, a un moderatore che approva centinaia di casi all'ora. Sulla carta ciascuno è il garante; nei fatti, può non avere tempo, informazioni o autorità per fare davvero da argine.</p>
+
+<p>Le domande, anche qui, sono aperte. Quella è supervisione reale o un alibi? E come si ripartisce la responsabilità tra chi costruisce il sistema, chi lo adotta e chi lo supervisiona?</p>
+
+<div class="section-divider"></div>
+
+<h2>III. Tutti scriviamo con la stessa voce</h2>
+
+<p>Milioni di persone scrivono, riassumono e ragionano con gli stessi pochi modelli. Ognuno riceve risposte su misura, ma le inclinazioni statistiche di fondo sono comuni. Il rischio, in questa lettura, è che i singoli lavori migliorino mentre l'insieme tende a somigliarsi.</p>
+
+<p>Un riscontro esiste, ma va maneggiato con cautela. Doshi e Hauser, su <em>Science Advances</em> (12 luglio 2024), hanno condotto un esperimento online in cui alcuni partecipanti scrivevano brevi storie di otto frasi per un pubblico giovane. Le condizioni erano tre: solo umano, con un'idea di trama generata da un LLM, con cinque idee. Chi aveva accesso alle idee AI produceva storie valutate più creative, meglio scritte e più piacevoli, soprattutto tra gli scrittori meno creativi. Però le storie con idee AI erano più simili tra loro di quelle scritte da soli umani. Gli autori parlano di aumento della creatività individuale a rischio di perdere novità collettiva, con una dinamica simile a un dilemma sociale.</p>
+
+<div class="highlight-box"><p>Attenzione ai limiti: è un solo esperimento, su racconti brevi e un compito specifico. Non dimostra che ogni scrittura assistita converga; il quadro più ampio è ancora in evoluzione.</p></div>
+
+<p>Resta una riflessione dell'autore. Nessuno impone uno stile: è una convergenza silenziosa, fatta di mille scelte comode. Eppure una cultura vive di diversità, di forme espressive, perfino di errori originali. Se tesi, lettere di presentazione, recensioni e comunicati finissero per assomigliarsi, chi decide la voce di una società? E che cosa si perderebbe?</p>
+
+<div class="section-divider"></div>
+
+<h2>IV. Chi decide che cosa è accettabile</h2>
+
+<p>Questa sezione è interamente una riflessione dell'autore: non si basa su una fonte specifica né su dati, e non cita casi di singole aziende. I modelli sono filtrati e moderati. Su molti punti il consenso è ampio, e nessuno vuole un assistente che aiuti a costruire un'arma. Ma esiste una vasta zona grigia, dove il confine tra «dannoso» e «scomodo» dipende dalla sensibilità del momento, dalla cultura di chi scrive le regole, dalla prudenza legale dell'azienda.</p>
+
+<p>Non è una questione di essere pro o contro il politicamente corretto: riguarda trasparenza e legittimità. Alcune domande:</p>
+
+<ul>
+<li>Chi stabilisce lo standard: un team di una singola azienda, in un singolo paese, in un singolo momento storico?</li>
+<li>Gli stessi limiti valgono in culture diverse?</li>
+<li>Il rifiuto eccessivo ha un costo: lo studente, il ricercatore, lo scrittore trattati da sospetti.</li>
+<li>Un filtro troppo debole ne ha un altro: i contenuti dannosi.</li>
+<li>Ciò che è accettabile oggi può non esserlo domani, e un modello rischia di congelare il giudizio di un'epoca.</li>
+</ul>
+
+<p>Il punto etico, in questa lettura, è chi traccia la linea, con quali criteri e con quanta trasparenza.</p>
+
+<div class="section-divider"></div>
+
+<h2>V. Il filo che li lega</h2>
+
+<p>I quattro casi hanno una radice comune. In ognuno c'è un sistema ottimizzato per un obiettivo ragionevole: essere gradito, sicuro, utile a tutti, inoffensivo. Su scala, quell'obiettivo produce un effetto che nessuno voleva: l'adulazione, la responsabilità scaricata sull'ultimo anello, l'omologazione, una linea del lecito tracciata in modo opaco. Ed è la responsabilità a sfumare, tra chi progetta, chi addestra, chi adotta e chi usa. È una lettura dell'autore, non un risultato sperimentale.</p>
+
+<p>Per questo una domanda vale più di molte regole: per che cosa è stato ottimizzato questo sistema, e chi ne paga i costi nascosti?</p>
+
+<div class="section-divider"></div>
+
+<h2>VI. Fonti e approfondimenti</h2>
+
+<ul>
+<li>OpenAI, «Sycophancy in GPT-4o: What happened and what we're doing about it», 2025: <a href="https://openai.com/index/sycophancy-in-gpt-4o/">openai.com/index/sycophancy-in-gpt-4o</a></li>
+<li>OpenAI, «Expanding on what we missed with sycophancy», 2025: <a href="https://openai.com/index/expanding-on-sycophancy/">openai.com/index/expanding-on-sycophancy</a></li>
+<li>Sharma M., Perez E. et al., «Towards Understanding Sycophancy in Language Models», arXiv:2310.13548, 2023: <a href="https://arxiv.org/abs/2310.13548">arxiv.org/abs/2310.13548</a></li>
+<li>Elish M. C., «Moral Crumple Zones: Cautionary Tales in Human-Robot Interaction», <em>Engaging Science, Technology, and Society</em> 5, 2019, pp. 40-60: <a href="https://estsjournal.org/index.php/ests/article/view/260">estsjournal.org</a></li>
+<li>Doshi A. R., Hauser O. P., «Generative AI enhances individual creativity but reduces the collective diversity of novel content», <em>Science Advances</em> 10(28), eadn5290, 2024: <a href="https://www.science.org/doi/10.1126/sciadv.adn5290">science.org</a></li>
+</ul>
+
+<p><strong>Limiti.</strong> Sull'omogeneizzazione abbiamo un solo esperimento, su racconti brevi. Sulla moderazione non è stata letta alcuna fonte specifica: la sezione IV è opinione. Gli esempi della sezione II sono ipotetici e non provengono da Elish. Le fonti sono state lette l'8 dicembre 2026.</p></article></main><footer><p><strong>Pillole di AI</strong> | Vivacity Design AI Division · Dicembre 2026</p><a href="#top" class="back-to-top">Torna su ↑</a></footer></body></html>
