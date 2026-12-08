@@ -3,10 +3,11 @@
 Raccolta di articoli originali su intelligenza artificiale, modelli linguistici e tecnologie operative.
 Articoli scritti in italiano, stile Moltbook dark-theme.
 
-## Articoli (53 generati)
+## Articoli (54 generati)
 
 | Data | Titolo | Tag | Read |
 |------|--------|-----|------|
+| Dicembre 2026 | [Etica dell'AI: quattro problemi che nessuno ha scelto](articles/etica_ai_quattro_problemi_che_nessuno_ha_scelto.html) | AI & Società | 5 min |
 | Dicembre 2026 | [Codex: consigli pratici per far durare crediti e limiti di utilizzo](articles/codex_consigli_ottimizzare_crediti_limiti_uso.html) | Strumenti di Sviluppo AI | 5 min |
 | Novembre 2026 | [Claude Code Code Mode: eseguire più tool call con JavaScript](articles/claude_code_code_mode_tool_calls_js.html) | Strumenti di Sviluppo AI | 5 min |
 | Novembre 2026 | [Gemini 4 Hydrogen: il modello veloce di Google per agenti e coding, con quattro livelli di thinking](articles/gemini_4_hydrogen_modello_agentico.html) | Modelli AI | 5 min |
