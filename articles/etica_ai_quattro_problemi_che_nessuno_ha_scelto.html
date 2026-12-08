@@ -298,9 +298,19 @@
 
 <h2>IV. Chi decide che cosa è accettabile</h2>
 
-<p>Questa sezione è interamente una riflessione dell'autore: non si basa su una fonte specifica né su dati, e non cita casi di singole aziende. I modelli sono filtrati e moderati. Su molti punti il consenso è ampio, e nessuno vuole un assistente che aiuti a costruire un'arma. Ma esiste una vasta zona grigia, dove il confine tra «dannoso» e «scomodo» dipende dalla sensibilità del momento, dalla cultura di chi scrive le regole, dalla prudenza legale dell'azienda.</p>
+<p>I modelli sono filtrati e moderati, e i provider lo documentano in modo piuttosto aperto. Vale la pena guardare che cosa dicono davvero le pagine ufficiali, perché mostrano che il «limite» non è una linea naturale: è un insieme di categorie, punteggi e soglie scelti da qualcuno. In questa sezione i <strong>fatti documentati</strong> sono tenuti separati dalla <strong>riflessione dell'autore</strong>.</p>
 
-<p>Non è una questione di essere pro o contro il politicamente corretto: riguarda trasparenza e legittimità. Alcune domande:</p>
+<p><strong>Fatti documentati: OpenAI.</strong> La guida sulla moderazione descrive un endpoint pubblico e gratuito, basato sul modello <code>omni-moderation-latest</code>, che classifica testo e immagini (non l'audio). Restituisce un giudizio generale (<code>flagged</code>), un esito per categoria e un punteggio per ciascuna. Le categorie nell'esempio della guida sono tredici: harassment, harassment/threatening, hate, hate/threatening, illicit, illicit/violent, self-harm, self-harm/intent, self-harm/instructions, sexual, sexual/minors, violence, violence/graphic. La moderazione può anche essere richiesta insieme alla generazione, e restituisce i punteggi sia per l'input sia per l'output. La documentazione precisa che i punteggi sono segnali per la policy dell'applicazione, non una decisione automatica di blocco, e che il modello sarà aggiornato di continuo: le policy costruite sui punteggi possono quindi richiedere una ricalibrazione nel tempo.</p>
+
+<p><strong>Fatti documentati: Google.</strong> La pagina sulle impostazioni di sicurezza dell'API Gemini elenca filtri regolabili per cinque categorie: molestie, incitamento all'odio, contenuti sessualmente espliciti, contenuti pericolosi e jailbreak. Lo sviluppatore sceglie una soglia per ciascuna: off, «block few» (blocca solo con probabilità alta), «block some» (media o alta), «block most» (bassa, media o alta). Per i modelli Gemini 2.5 e successivi la soglia predefinita è «off». Google precisa che il blocco si basa sulla probabilità che un contenuto sia dannoso, non sulla gravità del danno, e aggiunge che esistono protezioni integrate contro danni fondamentali, come i contenuti che mettono a rischio la sicurezza dei minori, sempre bloccati e non regolabili. Chi usa impostazioni meno restrittive può essere soggetto a revisione secondo i termini di servizio.</p>
+
+<p><strong>Fatti documentati: Anthropic.</strong> Qui la struttura è diversa, e conviene dirlo con precisione. Dalle pagine lette non risulta un endpoint di moderazione dedicato, equivalente a quello di OpenAI. La guida per mitigare jailbreak e prompt injection raccomanda agli sviluppatori alcune pratiche: pre-filtrare l'input con un modello leggero che faccia da «harmlessness screen», validare l'input, scrivere prompt di sistema con confini espliciti e reagire agli utenti che tentano ripetutamente di aggirare le regole. Separatamente, la pagina su rifiuti e fallback spiega che diversi modelli Claude includono classificatori di sicurezza propri, che possono rifiutare una richiesta: la risposta arriva con <code>stop_reason: "refusal"</code> e, quando possibile, una categoria della politica coinvolta. Le categorie citate nella pagina a proposito della fatturazione includono bio, frontier_llm e reasoning_extraction, e la pagina stessa avverte che l'elenco può cambiare mentre Anthropic affina i propri sistemi. Le regole generali sono nella Usage Policy, in vigore dal 12 novembre 2026 secondo la pagina letta.</p>
+
+<div class="highlight-box"><p>Quello che le pagine non dicono: non affermano che ogni richiesta fatta a un chatbot passi per questi endpoint, né che i vari provider usino categorie o soglie equivalenti. Le categorie, come si vede, non coincidono.</p></div>
+
+<p><strong>Riflessione dell'autore.</strong> Messi uno accanto all'altro, questi documenti rafforzano la domanda di partenza: chi decide? Le categorie le ha scelte qualcuno: tredici in un caso, cinque nell'altro, con confini diversi. Le soglie sono calibrabili: un'azienda può spostarle, e persino Google osserva che il suo sistema misura la probabilità e non la gravità. Il modello sottostante cambia nel tempo, tanto che OpenAI avverte che le policy basate sui punteggi possono richiedere una ricalibrazione. E dove una parte della decisione passa allo sviluppatore che adotta lo strumento, la responsabilità si frammenta un'altra volta, come nei casi precedenti. In un sistema così il giudizio di un'epoca non è solo «congelato»: è tradotto in numeri e soglie, e questo lo rende più facile da applicare e più difficile da vedere.</p>
+
+<p>Non è una questione di essere pro o contro il politicamente corretto: riguarda trasparenza e legittimità. Il fatto che le aziende documentino i propri strumenti è un passo utile, ma descrivere come funziona un filtro non spiega perché i criteri siano quelli. Alcune domande, che restano aperte:</p>
 
 <ul>
 <li>Chi stabilisce lo standard: un team di una singola azienda, in un singolo paese, in un singolo momento storico?</li>
@@ -308,9 +318,10 @@
 <li>Il rifiuto eccessivo ha un costo: lo studente, il ricercatore, lo scrittore trattati da sospetti.</li>
 <li>Un filtro troppo debole ne ha un altro: i contenuti dannosi.</li>
 <li>Ciò che è accettabile oggi può non esserlo domani, e un modello rischia di congelare il giudizio di un'epoca.</li>
+<li>Se la soglia è regolabile da chi usa il servizio, chi risponde della scelta di regolarla?</li>
 </ul>
 
-<p>Il punto etico, in questa lettura, è chi traccia la linea, con quali criteri e con quanta trasparenza.</p>
+<p>Il punto etico, in questa lettura, è chi traccia la linea, con quali criteri e con quanta trasparenza verso chi usa lo strumento.</p>
 
 <div class="section-divider"></div>
 
@@ -330,6 +341,11 @@
 <li>Sharma M., Perez E. et al., «Towards Understanding Sycophancy in Language Models», arXiv:2310.13548, 2023: <a href="https://arxiv.org/abs/2310.13548">arxiv.org/abs/2310.13548</a></li>
 <li>Elish M. C., «Moral Crumple Zones: Cautionary Tales in Human-Robot Interaction», <em>Engaging Science, Technology, and Society</em> 5, 2019, pp. 40-60: <a href="https://estsjournal.org/index.php/ests/article/view/260">estsjournal.org</a></li>
 <li>Doshi A. R., Hauser O. P., «Generative AI enhances individual creativity but reduces the collective diversity of novel content», <em>Science Advances</em> 10(28), eadn5290, 2024: <a href="https://www.science.org/doi/10.1126/sciadv.adn5290">science.org</a></li>
+<li>OpenAI, guida «Moderation» (omni-moderation-latest): <a href="https://developers.openai.com/api/docs/guides/moderation">developers.openai.com/api/docs/guides/moderation</a></li>
+<li>Google, «Safety settings», Gemini API: <a href="https://ai.google.dev/gemini-api/docs/safety-settings">ai.google.dev/gemini-api/docs/safety-settings</a></li>
+<li>Anthropic, «Mitigate jailbreaks and prompt injections»: <a href="https://docs.anthropic.com/en/docs/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks">docs.anthropic.com</a></li>
+<li>Anthropic, «Refusals and fallback»: <a href="https://docs.anthropic.com/docs/en/build-with-claude/refusals-and-fallback">docs.anthropic.com</a></li>
+<li>Anthropic, Usage Policy: <a href="https://www.anthropic.com/legal/aup">anthropic.com/legal/aup</a></li>
 </ul>
 
-<p><strong>Limiti.</strong> Sull'omogeneizzazione abbiamo un solo esperimento, su racconti brevi. Sulla moderazione non è stata letta alcuna fonte specifica: la sezione IV è opinione. Gli esempi della sezione II sono ipotetici e non provengono da Elish. Le fonti sono state lette l'8 dicembre 2026.</p></article></main><footer><p><strong>Pillole di AI</strong> | Vivacity Design AI Division · Dicembre 2026</p><a href="#top" class="back-to-top">Torna su ↑</a></footer></body></html>
+<p><strong>Limiti.</strong> Sull'omogeneizzazione abbiamo un solo esperimento, su racconti brevi. Sulla moderazione sono state lette le pagine ufficiali di OpenAI, Google e Anthropic citate sopra, che descrivono strumenti per sviluppatori e, per Anthropic, classificatori sui propri modelli: non è stata verificata la configurazione interna dei prodotti di consumo (chatbot), né è stata letta la documentazione di altri provider. Le conclusioni sul «chi decide» in sezione IV sono riflessione dell'autore. Le pagine tecniche possono cambiare nel tempo. Gli esempi della sezione II sono ipotetici e non provengono da Elish. Le fonti sono state lette l'8 dicembre 2026.</p></article></main><footer><p><strong>Pillole di AI</strong> | Vivacity Design AI Division · Dicembre 2026</p><a href="#top" class="back-to-top">Torna su ↑</a></footer></body></html>
