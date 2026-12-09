@@ -1,0 +1,351 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Costruire un servizio di IA pubblico da zero: cosa regge, cosa è ottimistico, cosa va verificato | Pillole di AI</title><meta name="description" content="Un piano per un micro-datacenter che offra IA gratuita al pubblico nel Lazio, messo alla prova: aritmetica, ricavi, normativa e finanziamenti. Cosa regge, cosa è ottimistico, cosa va verificato."><meta name="keywords" content="servizio IA pubblico, micro-datacenter, costi CapEx OpEx, AI Act articolo 50, Transizione 5.0, GPU inferenza, modello di ricavi pubblicità, business plan IA"><meta name="author" content="Pillole di AI"><meta name="robots" content="index, follow"><meta property="og:title" content="Costruire un servizio di IA pubblico da zero: cosa regge, cosa è ottimistico, cosa va verificato | Pillole di AI"><meta property="og:description" content="Un piano per un micro-datacenter che offra IA gratuita al pubblico nel Lazio, messo alla prova: aritmetica, ricavi, normativa e finanziamenti. Cosa regge, cosa è ottimistico, cosa va verificato."><meta property="og:type" content="article"><meta property="og:site_name" content="Pillole di AI"><meta property="og:image" content="https://www.vivacitydesign.net/vd_ai_division/articles/ai_division_pillole.jpg"><meta property="article:published_time" content="2026-12-09T09:00:00+01:00"><meta property="article:section" content="Industria AI"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Costruire un servizio di IA pubblico da zero: cosa regge, cosa è ottimistico, cosa va verificato", "description": "Un piano per un micro-datacenter nel Lazio con IA gratuita viene messo alla prova: i conti, le norme, i finanziamenti. Cosa regge, cosa è ottimistico e cosa resta da verificare.", "datePublished": "2026-12-09", "author": {"@type": "Person", "name": "Alessandro Demontis"}, "publisher": {"@type": "Organization", "name": "Vivacity Design"}, "mainEntityOfPage": "https://www.vivacitydesign.net/vd_ai_division/articles/servizio_ia_pubblico_da_zero_costi_adempimenti.html", "about": [{"@type": "Thing", "name": "Micro-datacenter per l'intelligenza artificiale"}, {"@type": "Thing", "name": "Sostenibilità economica di un servizio di IA gratuito"}], "areaServed": [{"@type": "City", "name": "Cerveteri", "address": {"@type": "PostalAddress", "addressRegion": "RM", "addressCountry": "IT"}}, {"@type": "AdministrativeArea", "name": "Lazio", "containsPlace": [{"@type": "City", "name": "Roma"}, {"@type": "City", "name": "Viterbo"}, {"@type": "City", "name": "Pomezia"}, {"@type": "City", "name": "Cerveteri"}, {"@type": "City", "name": "Ladispoli"}, {"@type": "City", "name": "Civitavecchia"}, {"@type": "City", "name": "Latina"}]}], "geo": {"@type": "GeoCoordinates", "latitude": 41.9922, "longitude": 12.0975}}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+        :root {
+            --bg: #07090f;
+            --bg-surface: #0d1017;
+            --bg-card: #111520;
+            --green: #10b981;
+            --gold: #f59e0b;
+            --green-glow: rgba(16, 185, 129, 0.3);
+            --gold-glow: rgba(245, 158, 11, 0.3);
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --font-display: 'Syne', sans-serif;
+            --font-serif: 'Instrument Serif', serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font-display);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        header {
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 3rem;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            color: var(--green);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--green), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            font-family: var(--font-serif);
+            font-style: italic;
+            color: var(--text-muted);
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+            
+        .breadcrumb {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            letter-spacing: 0.5px;
+            margin-bottom: 1.5rem;
+        }
+
+        .breadcrumb a {
+            color: var(--green);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--gold);
+        }
+            
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .article-content {
+            line-height: 1.9;
+            color: var(--text);
+        }
+
+        .article-content h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--green);
+        }
+
+        .article-content h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+
+        .article-content p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .article-content ul, .article-content ol {
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .article-content li {
+            margin-bottom: 0.8rem;
+        }
+
+        .article-content strong {
+            color: var(--green);
+        }
+
+        .article-content em {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .video-container {
+            margin: 4rem 0;
+            text-align: center;
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: var(--bg-card);
+            border-radius: 20px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            box-shadow: 0 0 30px var(--green-glow);
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 20px;
+        }
+
+        .video-label {
+            margin-top: 1.5rem;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .highlight-box {
+            background: var(--bg-card);
+            border-left: 4px solid var(--gold);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+        }
+
+        .highlight-box p {
+            margin: 0;
+            font-style: italic;
+            color: var(--text);
+        }
+
+        .quote {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--gold);
+            margin: 2rem 0;
+            padding: 2rem;
+            border-left: 3px solid var(--green);
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 5px;
+        }
+
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--green), transparent);
+            margin: 4rem 0;
+            opacity: 0.5;
+        }
+
+        footer {
+            margin-top: 5rem;
+            padding: 3rem 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .back-to-top {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 0.8rem 2rem;
+            background: var(--green);
+            color: var(--bg);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px var(--green-glow);
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+
+            .article-content h2 {
+                font-size: 1.6rem;
+            }
+
+            .article-content h3 {
+                font-size: 1.2rem;
+            }
+
+            header p {
+                font-size: 1rem;
+            }
+        }
+    </style></head><body id="top"><header><div class="breadcrumb"><a href="../pillole_di_ai.html">← Pillole di AI</a></div><div class="logo">PILLOLE <span>DI AI</span></div><h1>Costruire un servizio di IA pubblico da zero: cosa regge, cosa è ottimistico, cosa va verificato</h1><p>Un piano per un micro-datacenter nel Lazio con IA gratuita viene messo alla prova: i conti, le norme, i finanziamenti. Cosa regge, cosa è ottimistico e cosa resta da verificare.</p></header><main class="container"><div class="article-meta">Vivacity AI Division · Dicembre 2026 · Alessandro Demontis</div><article class="article-content"><p>Un progetto circola come idea: costruire nel Lazio un micro-datacenter che offra intelligenza artificiale gratuita al pubblico, finanziandola con pubblicità. Qui lo mettiamo alla prova con un criterio semplice. In ogni sezione separiamo i <strong>DATI DEL PIANO</strong> (stime non verificate), le <strong>VERIFICHE E FONTI</strong> e la nostra <strong>VALUTAZIONE</strong>.</p>
+
+<h2>I. Il piano in sintesi: scenario tecnico e voci di costo</h2>
+
+<p><strong>DATI DEL PIANO (stime non verificate):</strong> capannone di 150-250 mq nel Lazio, un nodo con 8 GPU enterprise (circa 12 kW IT), raffreddamento a circuito chiuso, UPS e generatore. Software: Linux, motori open-source (vLLM/SGLang) e un API gateway proprietario. Presidio h24 con 2 operatori per 3 turni, cioè 9-10 dipendenti.</p>
+<p>CapEx 680.000-1.250.000 EUR: immobile 180-400k, opere edili/antincendio 50-100k, impianto elettrico/raffreddamento 85-155k, hardware 8 GPU 320-520k, piattaforma API 45-75k. OpEx 440.000-580.000 EUR/anno: personale 380-490k lordi, energia 32-41k (circa 145.000 kWh/anno), fibra e manutenzione 25-45k. Accantonamento per il rinnovo delle GPU: 150-200k/anno (GPU competitive per 2-3 anni). Ricavi: pubblicità B2B contestuale e sponsor, partnership con scuole e università, agevolazioni.</p>
+<p><strong>VERIFICHE E FONTI:</strong> le somme delle voci tornano: 180+50+85+320+45 = 680k e 400+100+155+520+75 = 1.250k per il CapEx; 380+32+25 = 437k e 490+41+45 = 576k per l'OpEx, coerenti con 440-580k. I prezzi di capannone, server a 8 GPU, opere edili e sviluppo API <em>non sono stati verificati</em> con fonti.</p>
+<p><strong>VALUTAZIONE:</strong> il piano è internamente coerente nelle somme, ma coerenza aritmetica non significa che i prezzi siano realistici.</p>
+
+<div class="section-divider"></div>
+
+<h2>II. I conti: cosa torna e cosa va corretto</h2>
+
+<p><strong>DATI DEL PIANO (stime non verificate):</strong> personale pari a circa l'80% dell'OpEx; energia di circa 145.000 kWh/anno; organico di 9-10 persone; capacità di "centinaia di migliaia di query al giorno".</p>
+<p><strong>VERIFICHE E FONTI:</strong> i calcoli sono stati eseguiti sui numeri del piano; per l'organico il CCNL non è stato letto e le ore produttive sono un'assunzione.</p>
+
+<table>
+<tr><th>Affermazione del piano</th><th>Esito dei calcoli</th><th>Verdetto</th></tr>
+<tr><td>Personale circa 80% dell'OpEx</td><td>380/440 = 86,4%; 490/580 = 84,5%</td><td>Da correggere: 84-86%, non 80%</td></tr>
+<tr><td>Energia circa 145.000 kWh/anno</td><td>12 kW x 8.760 h = 105.120 kWh a carico costante; il piano implica un fattore 1,38 (raffreddamento/perdite). Prezzo implicito 0,22-0,28 EUR/kWh</td><td>Plausibile ma il fattore va dichiarato; prezzo non verificato (la serie Eurostat/CEIC letta riguarda consumatori oltre 150.000 MWh/anno, non confrontabile)</td></tr>
+<tr><td>Organico 9-10 persone</td><td>17.520 ore/anno di copertura; con 1.650-1.800 ore produttive per persona servono circa 9,7-10,6 persone</td><td>Coerente come calcolo, al limite basso; non è la normativa a imporre 2 operatori per turno, è una scelta di progetto</td></tr>
+<tr><td>Centinaia di migliaia di query/giorno</td><td>Esercizio aritmetico: 2.000-10.000 token/s aggregati e 1.000-2.000 token a query danno circa 86.000-864.000 query/giorno</td><td>Possibile, non verificato: non è un benchmark</td></tr>
+</table>
+
+<p><strong>VALUTAZIONE:</strong> con 1 operatore per turno più reperibilità basterebbero circa 5 persone (8.760/1.800 = 4,9). Due operatori h24 su un solo nodo da 8 GPU ci sembrano sovradimensionati, ma è un giudizio, non un fatto. Il range di capacità è enorme perché dipende da modello, contesto, concorrenza, utilizzo e picchi.</p>
+
+<div class="highlight-box"><p>Il personale pesa l'84-86% dei costi operativi, non l'80%: è la voce che decide la sostenibilità del progetto più di GPU ed energia.</p></div>
+
+<div class="section-divider"></div>
+
+<h2>III. Ricavi e pareggio: scenario del piano contro scenario prudente</h2>
+
+<p><strong>DATI DEL PIANO (stime non verificate):</strong> 60.000-115.000 query/giorno e 5.000 EUR/giorno di ricavi (1,825 M EUR/anno); margine "supera il 70%"; payback "10-16 mesi".</p>
+<p><strong>VERIFICHE E FONTI:</strong> calcoli sui numeri del piano. Nessuna fonte primaria trovata per i ricavi pubblicitari contestuali in chat.</p>
+<ul>
+<li>Margine lordo (ricavo - OpEx)/ricavo: 75,9% con OpEx 440k, 68,2% con 580k. "Supera il 70%" vale quindi solo nella metà bassa del range di costo. Dopo l'accantonamento GPU (150-200k) si scende a circa 57-65%.</li>
+<li>Payback a regime, senza rampa né rinnovo GPU: da 5,9 a 12,0 mesi; con accantonamento GPU 6,6-14,4 mesi. Il "10-16 mesi" regge solo aggiungendo un periodo di avviamento dei ricavi, non dichiarato.</li>
+<li>Ricavo implicito per 1.000 query (RPM): 43-83 EUR (5.000/115.000 e 5.000/60.000), senza alcuna fonte.</li>
+<li>Pareggio (OpEx + accantonamento GPU): da 1.616 a 2.137 EUR/giorno, cioè un RPM minimo di circa 14-36 EUR ogni 1.000 query.</li>
+</ul>
+<p><strong>VALUTAZIONE:</strong> come scenario prudente, ipotesi illustrativa e non benchmark di mercato, prendiamo 2.000 EUR/giorno (730.000 EUR/anno; RPM 17-33). Il margine prima del rinnovo GPU sarebbe 40% (OpEx 440k), 30% (510k), 20,5% (580k), con payback da circa 2,3 a 8,3 anni. Con accantonamento GPU di 175k e OpEx 510k il margine annuo scende a 45.000 EUR (payback 15-28 anni); con OpEx 580k è negativo (-25.000 EUR/anno). Il RPM ipotizzato è l'ipotesi più fragile e andrebbe validato con test reali.</p>
+
+<div class="quote">Il piano vive o muore sul ricavo per 1.000 query: è il numero meno documentato e quello che pesa di più.</div>
+
+<div class="section-divider"></div>
+
+<h2>IV. Permessi e norme: cosa regge e cosa va verificato</h2>
+
+<p><strong>DATI DEL PIANO (stime non verificate):</strong> attività 64 con impianto a gas inerte "obbligatorio"; nomina del DPO; trasparenza e filtri contro contenuti illeciti come obbligo AI Act; garanzia che i dati non siano ceduti a terzi; iter autorizzativo di 6-12 mesi.</p>
+<p><strong>VERIFICHE E FONTI:</strong></p>
+<ul>
+<li><strong>Antincendio.</strong> Fonte: tuttoprevenzioneincendi.it, attività 64 del D.P.R. 151/2011 (https://tuttoprevenzioneincendi.it/wp/norme-per-attivita-soggette-a-controllo/attivita-64/): riguarda i centri informatici con oltre 25 addetti, con misure secondo il Codice di prevenzione incendi (DM 3 agosto 2015). Con 9-10 dipendenti la soglia potrebbe non scattare; altre attività (ad esempio i gruppi elettrogeni) potrebbero rilevare, non verificato. La pagina non dice che il gas inerte sia obbligatorio: dipende dalla valutazione del rischio.</li>
+<li><strong>DPO.</strong> Fonte: GDPR art. 37 (https://gdpr-info.eu/art-37-gdpr/): obbligatorio solo in casi definiti (autorità pubblica, monitoraggio regolare e sistematico su larga scala, categorie particolari di dati o dati su condanne penali); altrimenti facoltativo, salvo norme nazionali.</li>
+<li><strong>AI Act art. 50.</strong> Fonte: artificialintelligenceact.eu (https://artificialintelligenceact.eu/it/article/50/): applicabile dal 2 agosto 2026. Il par. 1 impone di informare le persone che interagiscono con un sistema di IA; il par. 2 impone ai fornitori di marcare gli output sintetici in formato leggibile da macchina, nei limiti della fattibilità tecnica. Fonte: Unindustria, 28/07/2026 (https://www.un-industria.it/canale/legale-dimpresa/notizia/137152/digital-omnibus-e-ai-act-il-rinvio-riguarda-una/): il Regolamento (UE) 2026/1744 rinvia solo gli obblighi dei sistemi ad alto rischio; la trasparenza dell'art. 50 resta dal 2 agosto 2026, salvo deroghe non approfondite.</li>
+<li><strong>Dati a terzi.</strong> Non ho una fonte specifica oltre al quadro GDPR: la garanzia è un impegno contrattuale/commerciale, non un obbligo di legge in quanto tale.</li>
+</ul>
+<p><strong>VALUTAZIONE:</strong> il DPO non è automatico, ma per un servizio gratuito finanziato da annunci il monitoraggio su larga scala potrebbe farlo scattare: serve un consulente privacy. I filtri contro i contenuti illeciti non sono un obbligo dell'art. 50, mentre il piano omette la marcatura degli output. Resta da chiarire se chi pubblica un modello open-source dietro un'API sia fornitore o deployer. Promettere "dati mai ceduti" e vendere annunci a ogni query può essere in tensione. Tempi di 6-12 mesi, licenze dei modelli open e norme sulla pubblicità nelle risposte AI (consumo/DSA) non sono verificati.</p>
+
+<div class="highlight-box"><p>Due correzioni al piano: gas inerte e DPO non risultano obblighi generali, mentre la marcatura degli output prevista dal par. 2 dell'art. 50 manca.</p></div>
+
+<div class="section-divider"></div>
+
+<h2>V. Finanziamenti, personale e rischi</h2>
+
+<p><strong>DATI DEL PIANO (stime non verificate):</strong> agevolazioni da Transizione 5.0, Lazio Innova e PNRR/FESR; accantonamento GPU 150-200k/anno.</p>
+<p><strong>VERIFICHE E FONTI:</strong></p>
+<ul>
+<li>Transizione 5.0. Fonti: IPSOA 22/11/2025 (https://www.ipsoa.it/documents/quotidiano/2025/11/22/transizione-5-0-entro-27-novembre-2025-presentazione-domande-credito-imposta) e IPSOA 30/04/2026 (https://www.ipsoa.it/documents/quotidiano/2026/04/30/transizione-5-0-conferma-crediti-imposta-obblighi-imprese). Il DL 175/2025 ha fissato al 27 novembre 2025 il termine per la comunicazione; il credito è utilizzabile in compensazione entro il 31 dicembre 2026. Per un progetto nuovo la misura non è più accessibile. Non è verificato se un datacenter rientrasse negli allegati A/B né se esistano misure successive.</li>
+<li>Lazio Innova. Fonte: https://www.lazioinnova.it/bandi-aperti/. Bandi con scadenze tra dicembre 2026 e 2028; nella parte letta nessuno è specifico per datacenter; elenco non analizzato bando per bando. I bandi 2023-2026 risultano a valere sul PR FESR 2021-2027 (pagina https://www.lazioinnova.it/nuovi-strumenti-finanziari-2023-2024/, letta solo come risultato di ricerca).</li>
+<li>PNRR: scadenza e disponibilità residua non verificate.</li>
+</ul>
+<p><strong>VALUTAZIONE:</strong> il finanziamento pubblico non andrebbe messo nel caso base. Sul personale, se la spesa fosse dimezzata (190-245k) l'OpEx scenderebbe a circa 250-335k: è un calcolo aritmetico, non una stima di mercato, ma mostra quanto sia decisiva la scelta dei turni. Altri rischi: l'obsolescenza delle GPU (competitive 2-3 anni secondo il piano) e i picchi di traffico, perché un solo nodo ha poca ridondanza.</p>
+
+<div class="quote">Verdetto sintetico: l'idea tecnica è realizzabile, ma il piano regge solo se il ricavo per query è confermato da test reali; nello scenario prudente il progetto è fragile.</div>
+
+<div class="section-divider"></div>
+
+<h2>VI. Fonti e limiti</h2>
+
+<p><strong>VERIFICHE E FONTI (realmente lette il 9 dicembre 2026):</strong></p>
+<ul>
+<li>IPSOA, 22/11/2025: https://www.ipsoa.it/documents/quotidiano/2025/11/22/transizione-5-0-entro-27-novembre-2025-presentazione-domande-credito-imposta</li>
+<li>IPSOA, 30/04/2026: https://www.ipsoa.it/documents/quotidiano/2026/04/30/transizione-5-0-conferma-crediti-imposta-obblighi-imprese</li>
+<li>Lazio Innova, bandi aperti: https://www.lazioinnova.it/bandi-aperti/</li>
+<li>Attività 64 D.P.R. 151/2011: https://tuttoprevenzioneincendi.it/wp/norme-per-attivita-soggette-a-controllo/attivita-64/</li>
+<li>GDPR art. 37: https://gdpr-info.eu/art-37-gdpr/</li>
+<li>AI Act art. 50: https://artificialintelligenceact.eu/it/article/50/</li>
+<li>Unindustria, 28/07/2026: https://www.un-industria.it/canale/legale-dimpresa/notizia/137152/digital-omnibus-e-ai-act-il-rinvio-riguarda-una/</li>
+</ul>
+<p><strong>NON verificato:</strong></p>
+<ul>
+<li>prezzi di capannone nel Lazio, server a 8 GPU, opere edili e sviluppo API;</li>
+<li>tempi di 6-12 mesi per cambio d'uso e allaccio;</li>
+<li>ore produttive da CCNL (1.650-1.800 è un'assunzione);</li>
+<li>prezzo dell'energia (0,22-0,28 EUR/kWh implicito) e fattore 1,38;</li>
+<li>RPM di mercato e ricavi pubblicitari;</li>
+<li>capacità reale del nodo (86.000-864.000 query/giorno è solo un esercizio con ipotesi);</li>
+<li>licenze dei modelli open, con eventuali restrizioni d'uso;</li>
+<li>norme sulla pubblicità nelle risposte AI (consumo/DSA);</li>
+<li>ruolo fornitore/deployer ai sensi dell'AI Act;</li>
+<li>altre attività antincendio rilevanti, ammissibilità dei bandi regionali, PNRR, misure successive a Transizione 5.0.</li>
+</ul>
+<p><strong>Avviso:</strong> questo articolo non è consulenza legale o finanziaria. Prima di qualsiasi decisione, verificate con un commercialista e con consulenti qualificati autorizzazioni, normativa e finanziamenti.</p></article></main><footer><p><strong>Pillole di AI</strong> | Vivacity Design AI Division · Dicembre 2026</p><a href="#top" class="back-to-top">Torna su ↑</a></footer></body></html>
