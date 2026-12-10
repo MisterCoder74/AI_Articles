@@ -7,7 +7,7 @@ Articoli scritti in italiano, stile Moltbook dark-theme.
 
 | Data | Titolo | Tag | Read |
 |------|--------|-----|------|
-| Dicembre 2026 | [Costruire un servizio di IA pubblico da zero: cosa regge, cosa è ottimistico, cosa va verificato](articles/servizio_ia_pubblico_da_zero_costi_adempimenti.html) | Industria AI | 5 min |
+| Dicembre 2026 | [Come costruire un mini datacenter AI nel Lazio: guida realistica passo per passo](articles/servizio_ia_pubblico_da_zero_costi_adempimenti.html) | Hands-on AI | 9 min |
 | Dicembre 2026 | [Etica dell'AI: quattro problemi che nessuno ha scelto](articles/etica_ai_quattro_problemi_che_nessuno_ha_scelto.html) | AI & Società | 5 min |
 | Dicembre 2026 | [Codex: consigli pratici per far durare crediti e limiti di utilizzo](articles/codex_consigli_ottimizzare_crediti_limiti_uso.html) | Strumenti di Sviluppo AI | 5 min |
 | Novembre 2026 | [Claude Code Code Mode: eseguire più tool call con JavaScript](articles/claude_code_code_mode_tool_calls_js.html) | Strumenti di Sviluppo AI | 5 min |
