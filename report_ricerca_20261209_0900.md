@@ -19,7 +19,7 @@
 
 ## Tema scelto e motivazione
 
-**Costruire un servizio di IA pubblico da zero: cosa regge, cosa è ottimistico, cosa va verificato.** Tema ordinato esplicitamente dall'utente il 9 dicembre 2026: validare un piano di servizio IA pubblico e pubblicarne una versione corretta; nessun articolo del repository tratta questo tema; calcoli eseguiti in codice e norme verificate su fonti lette.
+**Come costruire un mini datacenter AI nel Lazio: guida realistica passo per passo.** Tema ordinato esplicitamente dall'utente il 9 dicembre 2026 e riformulato il 10 dicembre 2026 come guida pratica (non revisione del piano) dopo la validazione di fattibilità; nessun articolo del repository tratta questo tema; calcoli eseguiti in codice e norme verificate su fonti lette.
 
 ## Limiti verificati
 
