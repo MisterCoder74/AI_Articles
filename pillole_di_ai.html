@@ -769,6 +769,21 @@
         .pilola-filter-btn.active { background: var(--accent, #7c5cff); border-color: var(--accent, #7c5cff); color: #0a0a0f; }
         .pillole-grid .pilola-card.pilola-hidden { display: none !important; }
 
+
+        /* RICERCA NEI TITOLI */
+        .pilola-search { max-width: 640px; margin: 0 auto 1.5rem; }
+        .pilola-search-box { position: relative; display: flex; align-items: center; }
+        .pilola-search-input { width: 100%; font-family: var(--font-mono); font-size: 0.9rem; padding: 0.8rem 2.8rem 0.8rem 1.1rem; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-dark); color: var(--text); outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+        .pilola-search-input::placeholder { color: var(--text-muted); }
+        .pilola-search-input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.15); }
+        .pilola-search-input::-webkit-search-cancel-button, .pilola-search-input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
+        .pilola-search-clear { position: absolute; right: 0.5rem; width: 2rem; height: 2rem; border-radius: 50%; border: none; background: transparent; color: var(--text-muted); font-size: 1.2rem; line-height: 1; cursor: pointer; }
+        .pilola-search-clear:hover, .pilola-search-clear:focus-visible { color: var(--cyan); outline: 1px solid var(--cyan); }
+        .pilola-search-clear[hidden] { display: none; }
+        .pilola-search-status { min-height: 1.4rem; margin: 0.6rem 0 0; text-align: center; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); }
+        .pilola-searching .pillole-grid .pilola-card.pilola-hidden:not(.pilola-nomatch) { display: block !important; }
+        .pilola-card.pilola-nomatch, .pilola-search-off { display: none !important; }
+        @media (max-width: 480px) { .pilola-search-input { font-size: 0.8rem; } }
     </style>
 </head>
 <body>
@@ -797,6 +812,14 @@
             <div class="section-title">
                 <p>Ultimi Articoli</p>
                 <h2>Scopri le Ultime Analisi</h2>
+            </div>
+
+            <div class="pilola-search" role="search">
+                <div class="pilola-search-box">
+                    <input type="search" id="pilolaSearch" class="pilola-search-input" placeholder="Cerca nei titoli degli articoli…" aria-label="Cerca nei titoli degli articoli" autocomplete="off">
+                    <button type="button" id="pilolaSearchClear" class="pilola-search-clear" aria-label="Cancella ricerca" hidden>×</button>
+                </div>
+                <p class="pilola-search-status" id="pilolaSearchStatus" aria-live="polite"></p>
             </div>
 
             <div class="pilola-filters" id="pilolaFilters">
@@ -1480,6 +1503,52 @@
                 apply();
             });
         });
+    })();
+    </script>
+
+    <script>
+    (function () {
+        var input = document.getElementById('pilolaSearch');
+        var clearBtn = document.getElementById('pilolaSearchClear');
+        var status = document.getElementById('pilolaSearchStatus');
+        if (!input) return;
+        var section = input.closest('.pillole-section') || document.body;
+        var cards = Array.prototype.slice.call(document.querySelectorAll('.pilola-card'));
+        var lastH2 = null, prevH2 = null;
+        Array.prototype.forEach.call(section.querySelectorAll('h2'), function (h) {
+            var t = h.textContent.trim();
+            if (t === 'Last Article') lastH2 = h;
+            if (t === 'Previous Articles') prevH2 = h;
+        });
+        var prevGrid = prevH2 ? prevH2.nextElementSibling : null;
+        function norm(s) { return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+        function run() {
+            var terms = norm(input.value).split(/\s+/).filter(Boolean);
+            var searching = terms.length > 0, found = 0, lastVis = 0, prevVis = 0;
+            clearBtn.hidden = input.value === '';
+            section.classList.toggle('pilola-searching', searching);
+            cards.forEach(function (card) {
+                var h3 = card.querySelector('h3');
+                var title = norm(h3 ? h3.textContent : '');
+                var ok = terms.every(function (t) { return title.indexOf(t) !== -1; });
+                card.classList.toggle('pilola-nomatch', searching && !ok);
+                if (searching && ok) {
+                    found++;
+                    if (prevGrid && prevGrid.contains(card)) prevVis++; else lastVis++;
+                }
+            });
+            if (lastH2) lastH2.classList.toggle('pilola-search-off', searching && lastVis === 0);
+            if (prevH2) prevH2.classList.toggle('pilola-search-off', searching && prevVis === 0);
+            if (prevGrid) prevGrid.classList.toggle('pilola-search-off', searching && prevVis === 0);
+            if (!searching) status.textContent = '';
+            else if (found === 0) status.textContent = 'Nessun risultato';
+            else status.textContent = found + (found === 1 ? ' articolo trovato' : ' articoli trovati');
+        }
+        input.addEventListener('input', run);
+        input.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') { input.value = ''; run(); }
+        });
+        clearBtn.addEventListener('click', function () { input.value = ''; run(); input.focus(); });
     })();
     </script>
 
