@@ -1,0 +1,294 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>TraceForge: l&#x27;agente di coding che lavora in piena vista | Pillole di AI</title><meta name="description" content="TraceForge, il nostro strumento di vibe coding: un agente che lavora sui file veri del progetto e mostra ogni passo, diff, anteprima e costo, costruito con JavaScript, PHP e file JSON."><meta name="keywords" content="TraceForge, vibe coding, agente di coding, strumenti per sviluppatori, diff, costi token, JavaScript PHP JSON"><meta name="author" content="Pillole di AI"><meta name="robots" content="index, follow"><meta property="og:title" content="TraceForge: l&#x27;agente di coding che lavora in piena vista | Pillole di AI"><meta property="og:description" content="TraceForge, il nostro strumento di vibe coding: un agente che lavora sui file veri del progetto e mostra ogni passo, diff, anteprima e costo, costruito con JavaScript, PHP e file JSON."><meta property="og:type" content="article"><meta property="og:site_name" content="Pillole di AI"><meta property="og:image" content="https://www.vivacitydesign.net/vd_ai_division/articles/ai_division_pillole.jpg"><meta property="article:published_time" content="2026-12-14T09:00:00+01:00"><meta property="article:section" content="Strumenti di Sviluppo AI"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "TraceForge: l'agente di coding che lavora in piena vista", "description": "TraceForge, il nostro strumento di vibe coding: un agente che lavora sui file veri del progetto e mostra ogni passo, diff, anteprima e costo, costruito con JavaScript, PHP e file JSON.", "datePublished": "2026-12-14", "author": {"@type": "Person", "name": "Alessandro Demontis"}, "publisher": {"@type": "Organization", "name": "Vivacity Design"}, "mainEntityOfPage": "https://www.vivacitydesign.net/vd_ai_division/articles/traceforge_agente_coding_in_piena_vista.html", "about": [{"@type": "Thing", "name": "TraceForge, strumento di vibe coding"}, {"@type": "Thing", "name": "Agenti di programmazione trasparenti"}], "areaServed": [{"@type": "City", "name": "Cerveteri", "address": {"@type": "PostalAddress", "addressRegion": "RM", "addressCountry": "IT"}}, {"@type": "AdministrativeArea", "name": "Lazio", "containsPlace": [{"@type": "City", "name": "Roma"}, {"@type": "City", "name": "Viterbo"}, {"@type": "City", "name": "Pomezia"}, {"@type": "City", "name": "Cerveteri"}, {"@type": "City", "name": "Ladispoli"}, {"@type": "City", "name": "Civitavecchia"}, {"@type": "City", "name": "Latina"}]}], "geo": {"@type": "GeoCoordinates", "latitude": 41.9922, "longitude": 12.0975}}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+        :root {
+            --bg: #07090f;
+            --bg-surface: #0d1017;
+            --bg-card: #111520;
+            --green: #10b981;
+            --gold: #f59e0b;
+            --green-glow: rgba(16, 185, 129, 0.3);
+            --gold-glow: rgba(245, 158, 11, 0.3);
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --font-display: 'Syne', sans-serif;
+            --font-serif: 'Instrument Serif', serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font-display);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        header {
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 3rem;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            color: var(--green);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--green), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            font-family: var(--font-serif);
+            font-style: italic;
+            color: var(--text-muted);
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+            
+        .breadcrumb {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            letter-spacing: 0.5px;
+            margin-bottom: 1.5rem;
+        }
+
+        .breadcrumb a {
+            color: var(--green);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--gold);
+        }
+            
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .article-content {
+            line-height: 1.9;
+            color: var(--text);
+        }
+
+        .article-content h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--green);
+        }
+
+        .article-content h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+
+        .article-content p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .article-content ul, .article-content ol {
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .article-content li {
+            margin-bottom: 0.8rem;
+        }
+
+        .article-content strong {
+            color: var(--green);
+        }
+
+        .article-content em {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .video-container {
+            margin: 4rem 0;
+            text-align: center;
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: var(--bg-card);
+            border-radius: 20px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            box-shadow: 0 0 30px var(--green-glow);
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 20px;
+        }
+
+        .video-label {
+            margin-top: 1.5rem;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .highlight-box {
+            background: var(--bg-card);
+            border-left: 4px solid var(--gold);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+        }
+
+        .highlight-box p {
+            margin: 0;
+            font-style: italic;
+            color: var(--text);
+        }
+
+        .quote {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--gold);
+            margin: 2rem 0;
+            padding: 2rem;
+            border-left: 3px solid var(--green);
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 5px;
+        }
+
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--green), transparent);
+            margin: 4rem 0;
+            opacity: 0.5;
+        }
+
+        footer {
+            margin-top: 5rem;
+            padding: 3rem 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .back-to-top {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 0.8rem 2rem;
+            background: var(--green);
+            color: var(--bg);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px var(--green-glow);
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+
+            .article-content h2 {
+                font-size: 1.6rem;
+            }
+
+            .article-content h3 {
+                font-size: 1.2rem;
+            }
+
+            header p {
+                font-size: 1rem;
+            }
+        }
+    </style></head><body id="top"><header><div class="breadcrumb"><a href="../pillole_di_ai.html">← Pillole di AI</a></div><div class="logo">PILLOLE <span>DI AI</span></div><h1>TraceForge: l&#x27;agente di coding che lavora in piena vista</h1><p>TraceForge, il nostro strumento di vibe coding: un agente che lavora sui file veri del progetto e mostra ogni passo, diff, anteprima e costo, costruito con JavaScript, PHP e file JSON.</p></header><main class="container"><div class="article-meta">Vivacity AI Division · Dicembre 2026 · Alessandro Demontis</div><article class="article-content"><p>La maggior parte degli assistenti di programmazione ti restituisce un blocco di codice da copiare, incollare e sperare. TraceForge - il nostro ultimo strumento di vibe coding - parte da un'idea diversa che già abbiamo applicato con grande successo nei nostri precedenti prodotti (CertainThing e WebForge): l'agente lavora sui file veri del tuo progetto e ti mostra, passo dopo passo, che cosa sta facendo. Niente scatole nere, niente silenzi: leggi, cerchi, scrivi, modifichi, e vedi ogni cambiamento mentre accade.</p>
+<p>TraceForge è un tool emergente, costruito con tecnologie semplici (JavaScript, PHP e file JSON, senza framework né database), e proprio per questo si lascia leggere, installare e adattare. Ecco che cosa lo rende interessante.</p>
+
+<h2>I. Ogni passo, in chiaro</h2>
+<p>Quando assegni un compito, l'agente prepara un piano e lo aggiorna mentre procede: ogni step è visibile, e se uno non può essere completato viene segnato come bloccato senza far cadere il resto del lavoro. Ogni strumento che usa compare nella chat come un riquadro: leggi un file, cerca nel progetto, scrivi, modifica. I riquadri si espandono per mostrare gli argomenti e il risultato, quindi puoi capire non solo che cosa è stato fatto ma come.</p>
+<p>A fine turno una riga ti dice che l'agente si è fermato e sta aspettando te, con passi, chiamate agli strumenti, durata e costo. Non resti mai a chiederti se sta ancora lavorando.</p>
+<div class="section-divider"></div>
+
+<h2>II. Il pannello laterale: diff, file e ricerche senza uscire dalla conversazione</h2>
+<p>È la parte che colpisce di più. Ogni riquadro ha un link verde: View diff apre nel pannello di destra la differenza tra prima e dopo, con i numeri di riga e le righe aggiunte e rimosse evidenziate. Lo stesso pannello mostra:</p>
+<ul>
+<li>i file aperti, con un editor per ritoccarli e salvarli al volo;</li>
+<li>i risultati di una ricerca, riga per riga;</li>
+<li>l'albero dei file e l'elenco delle immagini del progetto;</li>
+<li>il piano di lavoro.</li>
+</ul>
+<p>Il codice che l'agente scrive non si perde in un muro di testo: sta nei riquadri della chat, che puoi espandere quando vuoi, e nel pannello, dove lo leggi con calma. E poiché i diff vengono salvati con la conversazione, anche dopo un ricaricamento trovi le modifiche esattamente com'erano.</p>
+<div class="section-divider"></div>
+
+<h2>III. Anteprima dal vivo, progetti e cronologia</h2>
+<h3>Anteprima dal vivo</h3>
+<p>Il progetto si vede mentre nasce. L'anteprima mostra la pagina in un riquadro, si ricarica da sola dopo ogni modifica e permette di scegliere quale pagina guardare e con quale larghezza (desktop, tablet, mobile). Il PHP viene eseguito davvero, quindi anche un backend con file JSON si prova senza uscire dallo strumento.</p>
+<h3>Progetti e cronologia ordinati</h3>
+<p>Ogni progetto è una cartella; ogni sessione di lavoro è una chat legata a una cartella precisa del progetto, e solo lì può scrivere. Così kanban, gantt e dashboard restano tre app distinte e non si sovrascrivono. Quando apri una sessione trovi lo storico completo, con piano, diff e immagini allegate, e puoi riprendere da dove avevi lasciato, anche in una chat nuova sulla stessa cartella.</p>
+<div class="section-divider"></div>
+
+<h2>IV. Costi sotto controllo</h2>
+<p>Usare un agente costa, e TraceForge non lo nasconde:</p>
+<ul>
+<li>un contatore mostra richieste, token e costo stimato della chat;</li>
+<li>un report per ogni generazione (apribile dalla riga di fine turno e scaricabile in .txt o .md) elenca richieste API, token di input e output, quanta parte è stata servita dalla cache, strumenti usati, errori e tentativi ripetuti, con il costo stimato in base ai prezzi che imposti per ciascun modello;</li>
+<li>un limite di passaggi ferma il lavoro quando è il caso e ti offre un pulsante per continuare solo se vuoi;</li>
+<li>dopo una serie di errori consecutivi l'agente si ferma invece di consumare crediti, e gli errori del provider non vengono ripetuti in automatico;</li>
+<li>la cronologia inviata al modello viene compattata, così a ogni passo non si paga di nuovo tutto ciò che è già stato letto e scritto.</li>
+</ul>
+<div class="section-divider"></div>
+
+<h2>V. Costruito per non sbagliare le cose noiose, e comodo da usare</h2>
+<h3>Costruito per non sbagliare le cose noiose</h3>
+<p>Tra i dettagli che fanno la differenza: i progetti semplici nascono in un solo file e vengono scorporati in CSS e JavaScript separati, meccanicamente e senza riscritture, solo dopo il tuo via libera. Un controllo di coerenza trova gli errori tipici (uno script che nessuna pagina carica, un file mancante) e rimanda l'agente a correggerli prima di dichiararsi finito. Le modifiche ai file tollerano le piccole differenze di spaziatura, e una risposta interrotta a metà non viene mai scambiata per una risposta riuscita.</p>
+<h3>Comodo da usare</h3>
+<p>Puoi dettare il prompt a voce, allegare immagini che l'agente vede e usa nel progetto e, se configuri un modello di immagini, farne generare di nuove. Funziona con i provider compatibili con le API di OpenAI e con Anthropic, e puoi cambiare modello e impostazioni delle chiamate quando vuoi.</p>
+<div class="section-divider"></div>
+
+<h2>VI. Dove sta andando</h2>
+<p>TraceForge è giovane e lo si vede dalla roadmap: noi che lo abbiamo sviluppato e che condividiamo i progetti lo utilizziamo con un accesso condiviso con dashboard dei progetti e dei consumi, il deploy dei progetti con un registro di quelli pubblicati e il push diretto su GitHub. Stiamo lavorando per renderlo disponibile a tutti dietro sistema di autenticazione e di isolamento delle workshare utente. L'obiettivo resta lo stesso, come per i nostri precedenti tool: un agente che lavora allo scoperto, in cui ogni passo, ogni modifica e ogni euro speso si possono guardare in faccia. Ma con Traceforge abbiamo voluto tenere l'architettura volutamente snella ed immediata per investire di più sulla trasparenza operativa, sull'efficienza nei costi, e sull'esperienza utente finale.</p></article></main><footer><p><strong>Pillole di AI</strong> | Vivacity Design AI Division · Dicembre 2026</p><a href="#top" class="back-to-top">Torna su ↑</a></footer></body></html>
