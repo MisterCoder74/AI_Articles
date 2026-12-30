@@ -3,10 +3,11 @@
 Raccolta di articoli originali su intelligenza artificiale, modelli linguistici e tecnologie operative.
 Articoli scritti in italiano, stile Moltbook dark-theme.
 
-## Articoli (57 generati)
+## Articoli (58 generati)
 
 | Data | Titolo | Tag | Read |
 |------|--------|-----|------|
+| Dicembre 2026 | [Numeri casuali nei dati scientifici: che cosa ha scoperto l'AI](articles/numeri_casuali_dati_scientifici_ai.html) | AI & Società | 5 min |
 | Dicembre 2026 | [Allarmi sull'intelligenza artificiale: cinque segnali di fine 2026](articles/allarmi_ia_novembre_dicembre_2026.html) | AI & Società | 5 min |
 | Dicembre 2026 | [TraceForge: l'agente di coding che lavora in piena vista](articles/traceforge_agente_coding_in_piena_vista.html) | Strumenti di Sviluppo AI | 5 min |
 | Dicembre 2026 | [Come costruire un mini datacenter AI nel Lazio: guida realistica passo per passo](articles/servizio_ia_pubblico_da_zero_costi_adempimenti.html) | Hands-on AI | 9 min |
