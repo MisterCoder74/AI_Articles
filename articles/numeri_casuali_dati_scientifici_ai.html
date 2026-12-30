@@ -1,0 +1,281 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Numeri casuali nei dati scientifici: che cosa ha scoperto l&#x27;AI | Pillole di AI</title><meta name="description" content="Centinaia di articoli segnalati per dati che coincidono con sequenze generate al computer: fatti, numeri, il caso Baker e perché un allarme non è una prova di frode."><meta name="keywords" content="dati scientifici, numeri pseudocasuali, integrità della ricerca, peer review, Blacklight, intelligenza artificiale"><meta name="author" content="Pillole di AI"><meta name="robots" content="index, follow"><meta property="og:title" content="Numeri casuali nei dati scientifici: che cosa ha scoperto l&#x27;AI | Pillole di AI"><meta property="og:description" content="Centinaia di articoli segnalati per dati che coincidono con sequenze generate al computer: fatti, numeri, il caso Baker e perché un allarme non è una prova di frode."><meta property="og:type" content="article"><meta property="og:site_name" content="Pillole di AI"><meta property="og:image" content="https://www.vivacitydesign.net/vd_ai_division/articles/ai_division_pillole.jpg"><meta property="article:published_time" content="2026-12-30T09:00:00+01:00"><meta property="article:section" content="AI &amp; Società"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Numeri casuali nei dati scientifici: che cosa ha scoperto l'AI", "description": "Centinaia di articoli segnalati per dati che coincidono con sequenze generate al computer: fatti, numeri, il caso Baker e perché un allarme non è una prova di frode.", "datePublished": "2026-12-30", "author": {"@type": "Person", "name": "Alessandro Demontis"}, "publisher": {"@type": "Organization", "name": "Vivacity Design"}, "mainEntityOfPage": "https://www.vivacitydesign.net/vd_ai_division/articles/numeri_casuali_dati_scientifici_ai.html", "about": [{"@type": "Thing", "name": "Integrità della ricerca"}, {"@type": "Thing", "name": "Intelligenza artificiale"}], "areaServed": [{"@type": "City", "name": "Cerveteri", "address": {"@type": "PostalAddress", "addressRegion": "RM", "addressCountry": "IT"}}, {"@type": "AdministrativeArea", "name": "Lazio", "containsPlace": [{"@type": "City", "name": "Roma"}, {"@type": "City", "name": "Viterbo"}, {"@type": "City", "name": "Pomezia"}, {"@type": "City", "name": "Cerveteri"}, {"@type": "City", "name": "Ladispoli"}, {"@type": "City", "name": "Civitavecchia"}, {"@type": "City", "name": "Latina"}]}], "geo": {"@type": "GeoCoordinates", "latitude": 41.9922, "longitude": 12.0975}}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+        :root {
+            --bg: #07090f;
+            --bg-surface: #0d1017;
+            --bg-card: #111520;
+            --green: #10b981;
+            --gold: #f59e0b;
+            --green-glow: rgba(16, 185, 129, 0.3);
+            --gold-glow: rgba(245, 158, 11, 0.3);
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --font-display: 'Syne', sans-serif;
+            --font-serif: 'Instrument Serif', serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font-display);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        header {
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 3rem;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            color: var(--green);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--green), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            font-family: var(--font-serif);
+            font-style: italic;
+            color: var(--text-muted);
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+            
+        .breadcrumb {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            letter-spacing: 0.5px;
+            margin-bottom: 1.5rem;
+        }
+
+        .breadcrumb a {
+            color: var(--green);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--gold);
+        }
+            
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .article-content {
+            line-height: 1.9;
+            color: var(--text);
+        }
+
+        .article-content h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--green);
+        }
+
+        .article-content h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+
+        .article-content p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .article-content ul, .article-content ol {
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .article-content li {
+            margin-bottom: 0.8rem;
+        }
+
+        .article-content strong {
+            color: var(--green);
+        }
+
+        .article-content em {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .video-container {
+            margin: 4rem 0;
+            text-align: center;
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: var(--bg-card);
+            border-radius: 20px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            box-shadow: 0 0 30px var(--green-glow);
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 20px;
+        }
+
+        .video-label {
+            margin-top: 1.5rem;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .highlight-box {
+            background: var(--bg-card);
+            border-left: 4px solid var(--gold);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+        }
+
+        .highlight-box p {
+            margin: 0;
+            font-style: italic;
+            color: var(--text);
+        }
+
+        .quote {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--gold);
+            margin: 2rem 0;
+            padding: 2rem;
+            border-left: 3px solid var(--green);
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 5px;
+        }
+
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--green), transparent);
+            margin: 4rem 0;
+            opacity: 0.5;
+        }
+
+        footer {
+            margin-top: 5rem;
+            padding: 3rem 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .back-to-top {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 0.8rem 2rem;
+            background: var(--green);
+            color: var(--bg);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px var(--green-glow);
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+
+            .article-content h2 {
+                font-size: 1.6rem;
+            }
+
+            .article-content h3 {
+                font-size: 1.2rem;
+            }
+
+            header p {
+                font-size: 1rem;
+            }
+        }
+    </style></head><body id="top"><header><div class="breadcrumb"><a href="../pillole_di_ai.html">← Pillole di AI</a></div><div class="logo">PILLOLE <span>DI AI</span></div><h1>Numeri casuali nei dati scientifici: che cosa ha scoperto l&#x27;AI</h1><p>Centinaia di articoli segnalati per dati che coincidono con sequenze generate al computer: fatti, numeri, il caso Baker e perché un allarme non è una prova di frode.</p></header><main class="container"><div class="article-meta">Vivacity AI Division · Dicembre 2026 · Alessandro Demontis</div><article class="article-content"><p>A dicembre 2026 due iniziative indipendenti hanno passato al setaccio, con l'aiuto dell'intelligenza artificiale, i dati pubblicati insieme a milioni di articoli scientifici. In alcune centinaia di casi hanno trovato numeri presentati come risultati sperimentali che coincidono con quelli prodotti da un generatore di numeri casuali al computer. È una notizia rilevante, ma va letta con attenzione: una coincidenza di questo tipo segnala che qualcosa va controllato, non dice da sola che cosa sia successo né chi ne sia responsabile.</p>
+<h2>I. Che cosa è successo</h2>
+<p>Il 10 dicembre <strong>Blacklight Science</strong>, una startup di San Francisco dedicata all'integrità della ricerca e gestita da una sola persona, <strong>Derik Kauffman</strong>, ha pubblicato un elenco di 500 articoli. Il rapporto dichiara di avere esaminato i dati sorgente di oltre un milione di pubblicazioni. L'11 dicembre è arrivata l'analisi del <strong>Metascience Observatory</strong>, organizzazione senza scopo di lucro di Boston diretta da Dan Elton.</p>
+<p>Non si tratta di un unico studio a quattro mani: sono due ricerche separate, con raccolte di articoli e criteri propri, i cui risultati si sovrappongono solo in parte. Secondo la rivista Nature, i due rapporti iniziali non erano stati sottoposti a revisione tra pari né verificati integralmente a mano.</p>
+<div class="highlight-box"><p><strong>Il punto di partenza:</strong> la ricerca è stata possibile perché molte riviste chiedono di pubblicare i dati che stanno dietro a tabelle e figure.</p></div>
+<h2>II. I numeri, e il loro denominatore</h2>
+<p>I conteggi cambiano a seconda di chi conta e di quando. Blacklight ha indicato <strong>500 articoli</strong>; nel suo elenco, consultato il 30 dicembre, risultano distribuiti su <strong>136 riviste</strong>. Nature, sommando le due iniziative nella loro prima fotografia, ha riportato <strong>740 studi</strong> in oltre 240 riviste, su circa nove milioni di articoli esaminati: meno dello 0,01%. Al 23 dicembre il Metascience Observatory elencava 416 risultati, 169 dei quali presenti anche nella lista di Blacklight; la sua pagina viene aggiornata e i totali si muovono.</p>
+<p>La cifra che circola, "500-750 articoli su oltre 130 riviste", mescola quindi due conteggi diversi. Anche la percentuale richiede cautela. Cinquecento su un milione fa circa lo 0,05%, ma vale solo per l'elenco di Blacklight e conta articoli, non singoli dataset. Non è il tasso di frode nella scienza: non tutti gli articoli esaminati contengono dati che il metodo può controllare, e la ricerca intercetta solo alcuni generatori usati in modo prevedibile. La stessa Blacklight stima che tra gli articoli empirici la quota reale superi l'1%: è una sua stima, non un risultato dimostrato.</p>
+<div class="quote">Lo stesso numero di casi può sembrare minuscolo o allarmante: dipende da che cosa si mette al denominatore.</div>
+<h2>III. La tecnica: impronte nei numeri casuali</h2>
+<p>I computer di solito non producono numeri davvero casuali, ma <strong>pseudocasuali</strong>: li calcola una formula a partire da un valore iniziale, detto <em>seed</em>. A parità di generatore e di seed, la sequenza è sempre la stessa. Questi strumenti (in inglese PRNG) sono presenti in <strong>MATLAB</strong>, nella libreria <strong>NumPy</strong> di <strong>Python</strong>, in R e in altri programmi. La dicitura "Massa Lab", se capita di incontrarla in rete, va letta come una storpiatura di MATLAB, il noto software di calcolo matematico.</p>
+<p>In un esempio mostrato da Blacklight, 78 angoli misurati in un esperimento coincidono, fino al quarto decimale, con valori ottenuti dal generatore predefinito di MATLAB dopo una semplice trasformazione. Una coincidenza così lunga è praticamente impossibile per caso.</p>
+<p>Qui è utile distinguere i ruoli. Il riconoscimento delle sequenze è un confronto matematico, che si può ripetere. I modelli di intelligenza artificiale servono soprattutto a estrarre i dati, leggere il contesto e scartare le spiegazioni legittime: simulazioni dichiarate, il leggero "rumore" aggiunto ai grafici per separare i punti sovrapposti, alcune procedure per stimare dati mancanti. Questo filtro può sbagliare.</p>
+<h2>IV. Il caso dell'articolo di David Baker</h2>
+<p>Tra gli studi segnalati c'è un articolo pubblicato su <em>Nature</em> il 20 maggio 2026 da Shunzhi Wang e colleghi, tra cui <strong>David Baker</strong>, biochimico dell'Università di Washington e premio Nobel per la Chimica 2024. Riguarda gabbie proteiche progettate al computer.</p>
+<p>Il 12 dicembre Baker ha scritto di essere "molto preoccupato" per le anomalie in due insiemi di dati, sulle dimensioni delle particelle al microscopio elettronico e sull'intensità di fluorescenza, ha annunciato un'indagine, si è scusato e ha ringraziato Blacklight. Il 14 dicembre il suo gruppo ha indicato che si stava ancora cercando di capire come valori generati con NumPy fossero entrati nella pubblicazione, e ha diffuso nuove misure manuali relative a una delle figure.</p>
+<p>Il 17 dicembre Baker ha aggiunto che un controllo interno con agenti AI, su oltre 200 articoli del suo laboratorio e del suo istituto, aveva fatto emergere possibili problemi in quattro lavori, compreso quello già noto. Si è assunto, come autore responsabile, la piena responsabilità delle inesattezze. Le dichiarazioni citate non contengono alcun accertamento di frode, e la spiegazione completa è ancora attesa.</p>
+<h2>V. Un campanello d'allarme, non una sentenza</h2>
+<p>Una segnalazione è una <em>red flag</em>: indica dove guardare. Le spiegazioni possibili includono errori umani, scambio di file, valori provvisori mai sostituiti o simulazioni non descritte come tali; resta anche la possibilità di una condotta scorretta, che può essere accertata solo caso per caso. Blacklight scrive di non sapere come quei numeri siano finiti negli articoli e di non fare affermazioni sulle intenzioni.</p>
+<p>Non mancano le critiche. Alcuni specialisti chiedono controlli umani e codice riproducibile prima di fidarsi; altri temono che l'AI dia troppo peso a problemi marginali. Almeno un autore segnalato ha contestato l'inclusione, spiegando che il grafico in questione era solo illustrativo e non incideva sulle conclusioni. Ciò non toglie che, quando un'analisi poggia su dati mai misurati, le conclusioni che ne dipendono vadano riesaminate.</p>
+<div class="highlight-box"><p><strong>In sintesi:</strong> la coincidenza numerica è il dato da spiegare; errore o dolo sono domande successive.</p></div>
+<h2>VI. L'AI come aiuto alla revisione tra pari</h2>
+<p>Nessun revisore può confrontare a occhio migliaia di valori con le sequenze di un generatore. Un software può farlo in modo sistematico, prima della pubblicazione, lasciando alle persone il giudizio. Nature riferisce che PLOS, Springer Nature e Frontiers hanno detto di voler valutare strumenti di controllo dei dati di questo genere.</p>
+<p>La condizione è che i dati siano accessibili. Le riviste che li rendono disponibili compaiono più spesso negli elenchi anche perché sono più facili da controllare: non significa che siano le peggiori. Etichettare chiaramente dati simulati e valori illustrativi, conservare le misure originali e poter ricostruire ogni passaggio fino alla figura restano buone pratiche, con o senza intelligenza artificiale.</p>
+<div class="quote">La macchina può indicare la riga sospetta; capire che cosa è successo resta un lavoro umano.</div>
+<h3>Fonti e approfondimenti</h3>
+<ul>
+<li>Blacklight, 10 dicembre 2026 (aggiornato il 18): <a href="https://blacklight.science/posts/papers-report-rng-data" target="_blank" rel="noopener" style="color:#38bdf8">Hundreds of papers report randomly generated numbers as data</a></li>
+<li>Metascience Observatory, consultato il 30 dicembre 2026: <a href="https://metascienceobservatory.org/scaling-forensic-metascience/findings/projects/europepmc-rng" target="_blank" rel="noopener" style="color:#38bdf8">Screening PubMed Central articles for RNG-generated data</a></li>
+<li>Nature News, dicembre 2026: <a href="https://www.nature.com/articles/d41586-026-04116-6" target="_blank" rel="noopener" style="color:#38bdf8">AI flags hundreds of papers with data seemingly created by random number generators</a></li>
+<li>Institute for Protein Design, 12, 14 e 17 dicembre 2026: <a href="https://www.ipd.uw.edu/2026/12/statement-on-this-weeks-blacklight-findings/" target="_blank" rel="noopener" style="color:#38bdf8">Statement on Blacklight findings</a></li>
+<li>CASRAI, 21 dicembre 2026 (aggiornato il 23): <a href="https://casrai.org/news/ai-sleuths-fraud-lists-draw-pushback-blacklight-metascience-observatory-2026" target="_blank" rel="noopener" style="color:#38bdf8">AI Fraud Screens Flag Hundreds of Papers</a></li>
+</ul></article></main><footer><p><strong>Pillole di AI</strong> | Vivacity Design AI Division · Dicembre 2026</p><a href="#top" class="back-to-top">Torna su ↑</a></footer></body></html>
